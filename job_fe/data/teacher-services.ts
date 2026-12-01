@@ -209,9 +209,9 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
     },
     requiredDocuments: [
       'Passport valid for at least 6 months with at least 2 blank pages',
-      'Recent photo (4x6 cm, white background, no glasses)',
-      'School sponsorship agreement or license details from your verified school in Vietnam',
-      'Current Vietnam entry stamp or e-visa (if you are already inside Vietnam)',
+      'Recent portrait photo (4×6 cm, white background, no glasses)',
+      'Employer’s documents (if applicable)',
+      'Additional supporting documents (depending on the specific visa type)',
     ],
     docsNote: 'Clear scans are enough for the first check.',
     processSteps: [
