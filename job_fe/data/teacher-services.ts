@@ -270,7 +270,7 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
     tagline: 'Apostille certification and certified translations recognized across Vietnam.',
     badge: 'Hague Apostille Ready',
     heroDesc: 'Under Decree 293/2026, valid Apostilled documents from Hague member countries are exempt from Vietnamese embassy legalization. We review your specific paperwork, identify the right route, and manage the entire process to meet Vietnam\'s requirements.',
-    turnaroundTime: 'We give you a timeline after the pre-check. It depends on your country and document.',
+    turnaroundTime: 'Typically 10-14 business days, with minor variations depending on peak periods or processing schedules.',
     successRate: 'We check your documents first',
     feeMetric: 'Separately listed quotes',
     comparisonTable: {
