@@ -28,7 +28,7 @@ export interface ServiceDetail {
   title: string
   shortTitle: string
   tagline: string
-  badge: string
+  badge?: string
   topBanner?: string
   heroDesc: string
   turnaroundTime: string
