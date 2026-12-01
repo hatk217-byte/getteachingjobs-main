@@ -274,18 +274,18 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
     successRate: 'We check your documents first',
     feeMetric: 'Separately listed quotes',
     comparisonTable: {
-      title: 'Apostille vs Consular Legalization at a Glance',
+      title: 'Apostille vs. Consular Legalization at a Glance',
       headers: ['Route', 'Applies To', 'How It Works'],
       rows: [
         {
           type: 'Apostille',
-          duration: 'For most countries',
-          note: 'One stamp in your home country. No embassy legalization.',
+          duration: 'Most Hague Convention countries',
+          note: 'Apostille Stamp; no embassy legalization needed.',
         },
         {
-          type: 'Consular legalization',
-          duration: 'For Germany, Austria, the Czech Republic, and countries outside the Convention',
-          note: 'This route uses your home authority and a Vietnamese embassy or consulate.',
+          type: 'Consular Legalization',
+          duration: 'Germany, Austria, the Czech Republic, and non-member countries',
+          note: 'Home authority certification plus Vietnamese embassy/consulate legalization.',
         },
       ],
       notes: [
