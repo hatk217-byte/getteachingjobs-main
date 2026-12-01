@@ -164,6 +164,30 @@
                 </div>
               </section>
 
+              <!-- 4-Step Execution Flow -->
+              <section v-if="service.processSteps?.length" class="content-block">
+                <h2 class="block-title">Step-by-Step Processing Timeline</h2>
+                <div v-if="service.timelineNote" class="timeline-intro-note">
+                  <svg class="clock-icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                  </svg>
+                  <span><strong>Timing Note:</strong> {{ service.timelineNote }}</span>
+                </div>
+                <div class="process-timeline">
+                  <div
+                    v-for="st in service.processSteps"
+                    :key="st.step"
+                    class="timeline-item"
+                  >
+                    <div class="timeline-badge">{{ st.step }}</div>
+                    <div class="timeline-content">
+                      <h3 class="timeline-title">{{ st.title }}</h3>
+                      <p class="timeline-desc">{{ st.desc }}</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
               <!-- Required Documents -->
               <section class="content-block">
                 <h2 class="block-title">Documents Required From You</h2>
@@ -198,30 +222,6 @@
                   </ul>
                   <div class="docs-note">
                     <strong>Note:</strong> {{ service.docsNote || 'Clear scans are enough for the first check.' }}
-                  </div>
-                </div>
-              </section>
-
-              <!-- 4-Step Execution Flow -->
-              <section v-if="service.processSteps?.length" class="content-block">
-                <h2 class="block-title">Step-by-Step Processing Timeline</h2>
-                <div v-if="service.timelineNote" class="timeline-intro-note">
-                  <svg class="clock-icon" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
-                  </svg>
-                  <span><strong>Timing Note:</strong> {{ service.timelineNote }}</span>
-                </div>
-                <div class="process-timeline">
-                  <div
-                    v-for="st in service.processSteps"
-                    :key="st.step"
-                    class="timeline-item"
-                  >
-                    <div class="timeline-badge">{{ st.step }}</div>
-                    <div class="timeline-content">
-                      <h3 class="timeline-title">{{ st.title }}</h3>
-                      <p class="timeline-desc">{{ st.desc }}</p>
-                    </div>
                   </div>
                 </div>
               </section>
