@@ -244,23 +244,19 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
     faqs: [
       {
         q: 'Can I teach on a 90-day tourist e-visa?',
-        a: 'No. A 90-day tourist e-visa does not allow teaching. You can use it to enter Vietnam, attend interviews, and sign a contract. Work Permit first, then change to LD1 / LD2, then teach. A teacher can change visa purpose in Vietnam only if they entered on an e-visa and already hold a Work Permit or a Work Permit exemption.',
+        a: 'No. A 90-day tourist e-visa does not allow working.',
       },
       {
         q: 'What is a DN1 visa?',
-        a: 'DN1 is for foreigners who work with a company or organisation in Vietnam, up to 12 months. DN1 does NOT allow paid work. It is for meetings and business. To work, a teacher needs a Work Permit first, then an LD1 / LD2 visa, up to 2 years.',
+        a: 'Issued to foreign nationals working with legally registered companies or organizations in Vietnam (valid up to 1 year). For international teachers, it is commonly used as an initial entry visa while your employer processes your Work Permit before transitioning to an LD work visa.',
       },
       {
         q: 'Can I extend my e-visa in Vietnam?',
-        a: 'No. An e-visa cannot be extended in Vietnam. You need a new visa, or a change to LD if you qualify.',
-      },
-      {
-        q: 'Can I work on a DN1 visa?',
-        a: 'No. You need a Work Permit and an LD visa.',
+        a: 'No. An e-visa cannot be extended inside Vietnam. You will need to complete a visa run before it expires.',
       },
       {
         q: 'Can I change my visa status without leaving Vietnam?',
-        a: 'An e-visa cannot be extended in Vietnam. An expired e-visa or an overstay cannot be converted. A teacher can change visa purpose in Vietnam only if they entered on an e-visa and already hold a Work Permit or a Work Permit exemption.',
+        a: 'Yes, in eligible cases. If you hold a sponsored visa (such as a DN1 business visa) and receive an approved Work Permit, your employer can convert your status to an LD work visa inside Vietnam. However, standard e-visas cannot be converted in-country and will require a visa run.',
       },
     ],
     ctaButtonText: 'Check my visa case',
