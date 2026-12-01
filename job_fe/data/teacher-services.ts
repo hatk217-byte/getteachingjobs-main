@@ -289,9 +289,8 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
         },
       ],
       notes: [
-        'An Apostille must be done in the country where your document was issued. You usually do not need to fly back. We help arrange it from Vietnam, but we need a clear scan first.',
-        'An Apostille does not check if your document is true in content. It only confirms the signature and stamp. It does not replace a translation, and it does not guarantee a Work Permit.',
-        'Government fees and our service fee are listed separately in your quote.',
+        'An Apostille only verifies the signature and seal - not the content - and does not replace certified translation or guarantee a Work Permit.',
+        'Transparent quote provided after document review and consultation.',
       ],
     },
     targetAudience: [
