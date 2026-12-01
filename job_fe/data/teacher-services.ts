@@ -157,7 +157,7 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
     shortTitle: 'Visa Service',
     tagline: 'DN1 business sponsorship letters, visa advice, and legal change to LD visa when you qualify.',
     badge: 'Legal & Compliant',
-    heroDesc: 'Clear, legal visa support for international teachers in Vietnam. An e-visa cannot be extended in Vietnam. You need a new visa, or a change to LD if you qualify. We guide you through each step cleanly.',
+    heroDesc: 'We provide transparent, step-by-step guidance to help international teachers secure the right Vietnam visa.',
     turnaroundTime: 'Up to 5 working days',
     successRate: 'Official Immigration Compliance',
     feeMetric: 'Separately listed quotes',
