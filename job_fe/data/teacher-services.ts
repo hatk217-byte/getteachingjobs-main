@@ -218,22 +218,27 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
       {
         step: '01',
         title: 'Initial Case Review',
-        desc: 'We check your passport validity, current visa status, and school documents. Clear scans are enough for the first check.',
+        desc: 'We evaluate your case, visa requirements, and your personal/employer documents (clear digital scans required).',
       },
       {
         step: '02',
-        title: 'Dossier Preparation & Submission',
-        desc: 'We prepare the required forms with your sponsoring school and submit to the Vietnam Immigration Department.',
+        title: 'Consultation & Quote',
+        desc: 'Receive tailored visa options with transparent fees and key notes.',
       },
       {
         step: '03',
-        title: 'Approval Letter Issuance',
-        desc: 'You receive the official immigration approval letter with barcode verification, usually within 5 working days.',
+        title: 'Confirmation & Processing',
+        desc: 'Confirm your package and we immediately handle the application process.',
       },
       {
         step: '04',
-        title: 'Visa Stamping & Next Steps',
-        desc: 'Pick up your visa stamp at the airport or immigration office. Then proceed to your Work Permit and LD visa.',
+        title: 'Delivery & Verification',
+        desc: 'Receive your visa results with every detail carefully verified.',
+      },
+      {
+        step: '05',
+        title: 'Visa Run & Entry Follow-Up',
+        desc: 'Ongoing support during your visa run or Vietnam entry (if applicable).',
       },
     ],
     faqs: [
