@@ -147,26 +147,26 @@
               </NuxtLink>
             </h3>
             <p class="card-desc">
-              Business sponsorship letters, e-visas, and legal stay regularisation.
+              Visa support service: fast track, visa type, consultancy.
             </p>
             <ul class="feature-list">
               <li>
                 <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
-                <span>DN1 / Business Visa sponsorship letters</span>
+                <span>Business Visa (DN1)</span>
               </li>
               <li>
                 <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
-                <span>Tourist &amp; Business E-visa assistance</span>
+                <span>Evisa (Working; Tourist)</span>
               </li>
               <li>
                 <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
-                <span>In-country change to LD visa (with Work Permit or exemption)</span>
+                <span>Working Visa (LD1; LD2)</span>
               </li>
             </ul>
             <div class="card-footer">
