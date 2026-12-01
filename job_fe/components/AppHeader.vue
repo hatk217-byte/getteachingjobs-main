@@ -335,7 +335,7 @@ let closeTimer: ReturnType<typeof setTimeout> | null = null
 const teacherServicesList = [
   { slug: 'job-placement', num: '01', title: 'Job Placement', featured: true, to: '/teacher-support/services/job-placement' },
   { slug: 'visa-service', num: '02', title: 'Vietnam Visa Service', to: '/teacher-support/services/visa-service' },
-  { slug: 'consular-legalization', num: '03', title: 'Apostille & Legalization', to: '/teacher-support/services/consular-legalization' },
+  { slug: 'apostille-legalization', num: '03', title: 'Apostille - Legalization', to: '/teacher-support/services/apostille-legalization' },
   { slug: 'coe-support', num: '04', title: 'DMW & OEC Support', to: '/teacher-support/services/coe-support' },
   { slug: 'work-permit-trc', num: '05', title: 'Work Permit & TRC', to: '/teacher-support/services/work-permit-trc' },
   { slug: 'other-supports', num: '06', title: 'Relocation & Settlement', to: '/teacher-support/services/other-supports' },

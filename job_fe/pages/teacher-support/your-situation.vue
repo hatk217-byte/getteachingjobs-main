@@ -312,6 +312,7 @@ const serviceKeyMap: Record<string, string> = {
   job_placement: 'Job Placement',
   'visa-service': 'Vietnam Visa Service',
   visa_service: 'Vietnam Visa Service',
+  'apostille-legalization': 'Apostille & Consular Legalization',
   'consular-legalization': 'Apostille & Consular Legalization',
   consular_legalization: 'Apostille & Consular Legalization',
   'coe-support': 'DMW and OEC Support (Filipino Teachers)',

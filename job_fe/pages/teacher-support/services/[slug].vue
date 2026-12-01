@@ -501,13 +501,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, computed, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { TEACHER_SERVICES } from '@/data/teacher-services'
 import { NATIONALITY_OPTIONS } from '@/data/nationalities'
 
 const route = useRoute()
+const router = useRouter()
 const slug = computed(() => route.params.slug as string)
+
+watch(
+  slug,
+  (val) => {
+    if (val === 'consular-legalization') {
+      router.replace('/teacher-support/services/apostille-legalization')
+    }
+  },
+  { immediate: true }
+)
 
 const service = computed(() => {
   return TEACHER_SERVICES[slug.value] || null

@@ -262,11 +262,11 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
     ctaButtonText: 'Check my visa case',
   },
 
-  'consular-legalization': {
-    slug: 'consular-legalization',
+  'apostille-legalization': {
+    slug: 'apostille-legalization',
     num: '03',
     title: 'Apostille & Consular Legalization',
-    shortTitle: 'Legalization',
+    shortTitle: 'Apostille - Legalization',
     tagline: 'Apostille certification and certified translations recognized across Vietnam.',
     badge: 'Hague Apostille Ready',
     heroDesc: 'Under Decree 293/2026, Vietnam is a party to the Hague Apostille Convention. A public document with a valid Apostille from a member country is accepted without consular legalization at a Vietnamese embassy. We verify which route applies to your country and handle certified translations end-to-end.',

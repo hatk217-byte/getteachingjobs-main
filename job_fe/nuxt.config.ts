@@ -11,6 +11,7 @@ export default defineNuxtConfig({
     '/terms': { redirect: '/policy#dieu-khoan-dieu-kien' },
     '/privacy': { redirect: '/policy#chinh-sach-quyen-rieng-tu' },
     '/teacher-support/services': { redirect: '/teacher-support#services' },
+    '/teacher-support/services/consular-legalization': { redirect: '/teacher-support/services/apostille-legalization' },
   },
 
   app: {

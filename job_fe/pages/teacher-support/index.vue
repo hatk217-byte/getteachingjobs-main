@@ -186,7 +186,7 @@
               <span class="card-num">03</span>
             </div>
             <h3 class="card-title">
-              <NuxtLink to="/teacher-support/services/consular-legalization" class="card-title-link">
+              <NuxtLink to="/teacher-support/services/apostille-legalization" class="card-title-link">
                 Apostille &amp; Consular Legalization
               </NuxtLink>
             </h3>
