@@ -191,26 +191,26 @@
               </NuxtLink>
             </h3>
             <p class="card-desc">
-              Certified translations recognised across Vietnam.
+              Hassle-free document authentication for Vietnam.
             </p>
             <ul class="feature-list">
               <li>
                 <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
-                <span>Degrees, transcripts &amp; TEFL certificates</span>
+                <span>Guidance on all required documents for Vietnam</span>
               </li>
               <li>
                 <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
-                <span>Apostille from your home country</span>
+                <span>Overseas Apostille handling from start to finish</span>
               </li>
               <li>
                 <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
-                <span>Apostille or consular legalization &mdash; we check which route applies to your country</span>
+                <span>Full guidance based on your documents</span>
               </li>
             </ul>
             <div class="card-footer">
