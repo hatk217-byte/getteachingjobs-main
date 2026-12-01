@@ -158,7 +158,7 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
     tagline: 'DN1 business sponsorship letters, visa advice, and legal change to LD visa when you qualify.',
     badge: 'Legal & Compliant',
     heroDesc: 'We provide transparent, step-by-step guidance to help international teachers secure the right Vietnam visa.',
-    turnaroundTime: 'Up to 5 working days',
+    turnaroundTime: '4-5 hours or 1-2 working days',
     successRate: 'Official Immigration Compliance',
     feeMetric: 'Separately listed quotes',
     comparisonTable: {
