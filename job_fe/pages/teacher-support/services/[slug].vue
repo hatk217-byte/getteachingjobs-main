@@ -130,7 +130,7 @@
               </section>
 
               <!-- Who it's for -->
-              <section class="content-block">
+              <section v-if="service.targetAudience?.length" class="content-block">
                 <h2 class="block-title">Who This Service Is For</h2>
                 <div class="audience-grid" :class="{ 'is-requirements': service.slug === 'job-placement' }">
                   <div
@@ -147,7 +147,7 @@
               </section>
 
               <!-- Key Deliverables -->
-              <section class="content-block">
+              <section v-if="service.keyDeliverables?.length" class="content-block">
                 <h2 class="block-title">Key Scope of Work &amp; Deliverables</h2>
                 <div class="deliverables-list">
                   <div

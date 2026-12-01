@@ -43,8 +43,8 @@ export interface ServiceDetail {
     docs: string[]
   }[]
   docsNote?: string
-  targetAudience: string[]
-  keyDeliverables: {
+  targetAudience?: string[]
+  keyDeliverables?: {
     title: string
     desc: string
   }[]
@@ -207,30 +207,6 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
         'Note: Actual visa validity depends on the submitted application and passport expiration. Additionally, certain nationalities or special cases may qualify for visa exemptions under current regulations.',
       ],
     },
-    targetAudience: [
-      'Teachers preparing to travel to Vietnam for a new school contract',
-      'Teachers currently on tourist e-visas with a school offer',
-      'Teachers changing schools who hold a Work Permit or exemption',
-      'Spouses and dependents of international educators (TT visa)',
-    ],
-    keyDeliverables: [
-      {
-        title: 'DN1 Business Visa Approval Letters',
-        desc: 'DN1 is for meetings and business with a company in Vietnam, up to 12 months. DN1 does not allow paid work. Processing usually takes up to 5 working days.',
-      },
-      {
-        title: 'Change of Visa Purpose to LD (Work)',
-        desc: 'A teacher can change visa purpose in Vietnam only if they entered on an e-visa and already hold a Work Permit or a Work Permit exemption. Work Permit first, then LD visa, then TRC.',
-      },
-      {
-        title: 'Emergency Fast-Track Guidance',
-        desc: 'Clear assistance when your flight dates or school start dates are close.',
-      },
-      {
-        title: 'Overstay Resolution (Decree 282/2025)',
-        desc: 'Contact us before your visa expires. Under Decree 282/2025, from 15 December 2025, an overstay under 16 days is fined VND 500,000 - 2,000,000. From 16 days, the fine is VND 5,000,000 - 10,000,000 and deportation is possible.',
-      },
-    ],
     requiredDocuments: [
       'Passport valid for at least 6 months with at least 2 blank pages',
       'Recent photo (4x6 cm, white background, no glasses)',
