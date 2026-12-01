@@ -98,7 +98,7 @@
               <section v-if="service.comparisonTable" class="content-block">
                 <h2 class="block-title">{{ service.comparisonTable.title }}</h2>
                 <div class="quick-table-wrapper">
-                  <table class="quick-table">
+                  <table class="quick-table" :class="{ 'highlight-last-col': service.comparisonTable.highlightLastCol }">
                     <thead>
                       <tr v-if="service.comparisonTable.headers?.length">
                         <th v-for="(hdr, hIdx) in service.comparisonTable.headers" :key="hIdx">
@@ -939,6 +939,26 @@ useSeoMeta({
 
       &.table-note {
         color: #475569;
+      }
+    }
+  }
+
+  &.highlight-last-col {
+    tbody td {
+      &.table-type {
+        white-space: normal;
+        min-width: 175px;
+      }
+
+      &.table-duration {
+        font-weight: 400;
+        color: #475569;
+      }
+
+      &.table-note {
+        font-weight: 600;
+        color: #2563eb;
+        white-space: nowrap;
       }
     }
   }

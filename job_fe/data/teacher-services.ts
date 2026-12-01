@@ -17,6 +17,7 @@ export interface ServiceGeneralRequirement {
 export interface ServiceComparisonTable {
   title: string
   headers?: string[]
+  highlightLastCol?: boolean
   rows: ServiceComparisonTableRow[]
   notes?: string[]
 }
@@ -162,29 +163,48 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
     successRate: 'Official Immigration Compliance',
     feeMetric: 'Separately listed quotes',
     comparisonTable: {
-      title: 'Vietnam Visa Types at a Glance',
+      title: 'Summary Table of Vietnam Popular Visa Types',
+      headers: ['Visa Type & Code', 'Purpose / Eligibility', 'Maximum Validity'],
+      highlightLastCol: true,
       rows: [
         {
-          type: 'E-visa',
-          duration: '90 days',
-          note: 'Travel / meetings, no work.',
+          type: 'Tourist Visa (DL)',
+          duration: 'Sightseeing and leisure (single/multiple entry; no paid work permitted)',
+          note: 'Up to 90 days',
         },
         {
-          type: 'DN1',
-          duration: 'Up to 12 months',
-          note: 'Work with a company in Vietnam, no paid work.',
+          type: 'E-Visa (EV)',
+          duration: 'Online visa for citizens of eligible countries',
+          note: 'Up to 90 days',
         },
         {
-          type: 'LD1 / LD2',
-          duration: 'Up to 2 years',
-          note: 'Work after a Work Permit or exemption.',
+          type: 'Business Visa (DN1, DN2)',
+          duration: 'Working with Vietnamese businesses/organizations (DN1) or establishing a commercial presence/offering services (DN2)',
+          note: 'Up to 1 year',
+        },
+        {
+          type: 'Work Visa (LD1, LD2)',
+          duration: 'Legal employment in Vietnam with a Work Permit Exemption (LD1) or a valid Work Permit (LD2)',
+          note: 'Up to 2 years',
+        },
+        {
+          type: 'Family / Dependent Visa (TT)',
+          duration: 'Spouses/children under 18 of eligible visa holders, or immediate family of Vietnamese citizens',
+          note: 'Up to 1 year',
+        },
+        {
+          type: 'Preferential Visa (UD1, UD2)',
+          duration: 'High-quality digital technology specialists (UD1) and their family members (UD2)',
+          note: 'Up to 5 years',
+        },
+        {
+          type: 'Investor Visa (DT1-DT4)',
+          duration: 'Contributing capital to or establishing a company in Vietnam (based on investment tier)',
+          note: '1 to 5 years',
         },
       ],
       notes: [
-        'Work Permit first, then LD visa, then TRC.',
-        'An e-visa cannot be extended in Vietnam. You need a new visa, or a change to LD if you qualify.',
-        'Dependents usually use a TT visa, not a DN1 visa.',
-        'Government fees are paid to the government. Our service fee is paid to GetTeachingJobs. You see the quote before we submit anything.',
+        'Note: Actual visa validity depends on the submitted application and passport expiration. Additionally, certain nationalities or special cases may qualify for visa exemptions under current regulations.',
       ],
     },
     targetAudience: [
