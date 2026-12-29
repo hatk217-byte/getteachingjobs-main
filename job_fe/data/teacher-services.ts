@@ -294,54 +294,44 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
       ],
     },
     requiredDocuments: [
-      'University degree: Send a clear scan first. We will tell you if you need an original, a certified copy, or a notary step.',
-      'TEFL / TESOL / CELTA certificate',
-      'Home country police clearance (must be issued within 6 months of submission)',
-      'Passport photo page scan',
+      'The documents you need Apostilled/Legalized (in PDF format; clear and straight)',
+      'Your passport information page (to verify your full name and nationality)',
     ],
     docsNote: 'We help with degrees, TEFL / TESOL / CELTA certificates, and police clearances. If you have another document, send a scan and we will check it. Clear scans are enough for the first check.',
     processSteps: [
       {
         step: '01',
         title: 'Document Pre-check',
-        desc: 'We check what your document needs first.',
+        desc: 'We review your documents to determine the exact requirements for Apostille or Legalization.',
       },
       {
         step: '02',
-        title: 'Apostille in your home country',
-        desc: 'Authentication by the designated competent authority where the document was issued (such as the UK FCDO, a US Secretary of State, or equivalent home government body).',
+        title: 'Process Package & Quotation',
+        desc: 'We provide a tailored service package and a detailed price quote.',
       },
       {
         step: '03',
-        title: 'Vietnam MOFA Legalization (Consular Route Only)',
-        desc: 'Only if your country needs consular legalization (non-Convention countries or exceptions). After an Apostille from a member country, you do NOT need MOFA stamping.',
+        title: 'Apostille / Legalization Processing',
+        desc: 'We begin the Apostille or Legalization process immediately upon your confirmation.',
       },
       {
         step: '04',
-        title: 'Certified Vietnamese translation',
-        desc: 'The translation must be certified, then used with the Apostille or legalized document.',
+        title: 'Scan Review & Hard Copy Delivery',
+        desc: 'We share scanned copies for your review, then ship the completed original documents to your address in Vietnam.',
       },
     ],
     faqs: [
       {
         q: 'Do I need an Apostille or consular legalization?',
-        a: 'It depends on your country. We check it for you after you send a scan.',
+        a: 'It depends on whether your country is a member of the Hague Convention. Once you send us your documents, we can check this for you.',
       },
       {
-        q: 'Can I do an Apostille in Vietnam?',
-        a: 'No. It must be done in the country where your document was issued.',
-      },
-      {
-        q: 'Do I have to surrender my original physical diploma?',
-        a: 'In most cases, a certified copy can be legalized. You keep your original.',
+        q: 'Can I do an Apostille/legalization inside Vietnam?',
+        a: 'In most cases, the process needs to be completed outside Vietnam. However, for certain documents - such as an affidavit of name or other papers issued by your Embassy or Consulate inside Vietnam (which they can authenticate for you) - we can proceed with obtaining the final stamp at Vietnam\'s Ministry of Foreign Affairs (MOFA) to make them legally valid for use.',
       },
       {
         q: 'Is a 120-hour online TEFL certificate acceptable?',
-        a: 'Often yes, if it can be verified and notarized in the issuing country. We check your certificate first.',
-      },
-      {
-        q: 'How long does a police check remain valid for Vietnam work permits?',
-        a: 'Police clearance must be issued within 6 months of submission.',
+        a: 'It depends on your employer, though currently, most centers still accept a 120-hour TESOL/TEFL certificate alongside a 4-year bachelor\'s degree - plus a C1/C2 English certificate for non-native teachers.',
       },
     ],
     ctaButtonText: 'Start Legalization Review',
