@@ -141,6 +141,9 @@
           <div class="ts-service-card card-visa">
             <div class="card-head">
               <span class="card-num">02</span>
+              <span class="category-badge highlight">
+                <span class="badge-text-shimmer">Teacher's Top Pick</span>
+              </span>
             </div>
             <h3 class="card-title">
               <NuxtLink to="/teacher-support/services/visa-service" class="card-title-link">
@@ -185,6 +188,9 @@
           <div class="ts-service-card card-legalization">
             <div class="card-head">
               <span class="card-num">03</span>
+              <span class="category-badge highlight">
+                <span class="badge-text-shimmer">Teacher's Top Pick</span>
+              </span>
             </div>
             <h3 class="card-title">
               <NuxtLink to="/teacher-support/services/apostille-legalization" class="card-title-link">
