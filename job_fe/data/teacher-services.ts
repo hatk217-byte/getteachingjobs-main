@@ -334,7 +334,7 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
         a: 'It depends on your employer, though currently, most centers still accept a 120-hour TESOL/TEFL certificate alongside a 4-year bachelor\'s degree - plus a C1/C2 English certificate for non-native teachers.',
       },
     ],
-    ctaButtonText: 'Start Legalization Review',
+    ctaButtonText: 'Start Apostille - Legalization Review',
   },
 
   'coe-support': {
