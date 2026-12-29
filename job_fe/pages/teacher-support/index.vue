@@ -231,10 +231,54 @@
             </div>
           </div>
 
-          <!-- 4. COE Support (Filipino Teachers) -->
-          <div class="ts-service-card card-coe">
+          <!-- 4. Work Permit & TRC -->
+          <div class="ts-service-card card-workpermit">
             <div class="card-head">
               <span class="card-num">04</span>
+            </div>
+            <h3 class="card-title">
+              <NuxtLink to="/teacher-support/services/work-permit-trc" class="card-title-link">
+                Work Permit &amp; TRC
+              </NuxtLink>
+            </h3>
+            <p class="card-desc">
+              Preparation for foreign teaching permits and long-term residence cards.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>New Work Permits &amp; one-time extension (up to 2 years)</span>
+              </li>
+              <li>
+                <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Work Permit Exemption verification</span>
+              </li>
+              <li>
+                <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>1-2 year TRC cards (no border runs)</span>
+              </li>
+            </ul>
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn-select-service"
+                @click="selectServiceAndScroll('work_permit_trc')"
+              >
+                <span>Request Consultation &rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. COE Support (Filipino Teachers) -->
+          <div class="ts-service-card card-coe">
+            <div class="card-head">
+              <span class="card-num">05</span>
             </div>
             <h3 class="card-title">
               <NuxtLink to="/teacher-support/services/coe-support" class="card-title-link">
@@ -275,50 +319,6 @@
                 type="button"
                 class="btn-select-service"
                 @click="selectServiceAndScroll('coe_support')"
-              >
-                <span>Request Consultation &rarr;</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 5. Work Permit & TRC -->
-          <div class="ts-service-card card-workpermit">
-            <div class="card-head">
-              <span class="card-num">05</span>
-            </div>
-            <h3 class="card-title">
-              <NuxtLink to="/teacher-support/services/work-permit-trc" class="card-title-link">
-                Work Permit &amp; TRC
-              </NuxtLink>
-            </h3>
-            <p class="card-desc">
-              Preparation for foreign teaching permits and long-term residence cards.
-            </p>
-            <ul class="feature-list">
-              <li>
-                <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                </svg>
-                <span>New Work Permits &amp; one-time extension (up to 2 years)</span>
-              </li>
-              <li>
-                <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                </svg>
-                <span>Work Permit Exemption verification</span>
-              </li>
-              <li>
-                <svg class="check-bullet" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                </svg>
-                <span>1–2 year TRC cards (no border runs)</span>
-              </li>
-            </ul>
-            <div class="card-footer">
-              <button
-                type="button"
-                class="btn-select-service"
-                @click="selectServiceAndScroll('work_permit_trc')"
               >
                 <span>Request Consultation &rarr;</span>
               </button>

@@ -339,7 +339,7 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
 
   'coe-support': {
     slug: 'coe-support',
-    num: '04',
+    num: '05',
     title: 'DMW and OEC Support for Filipino Teachers',
     shortTitle: 'DMW & OEC Support',
     tagline: 'Certificate of Employment (COE), DMW compliance, and OEC / OFW Pass exit clearance for Filipino teachers.',
@@ -457,7 +457,7 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
 
   'work-permit-trc': {
     slug: 'work-permit-trc',
-    num: '05',
+    num: '04',
     title: 'Work Permit & Temporary Residence Card',
     shortTitle: 'Work Permit & TRC',
     tagline: 'Preparation for foreign teaching permits and long-term 1-2 year residence cards with zero border runs.',
