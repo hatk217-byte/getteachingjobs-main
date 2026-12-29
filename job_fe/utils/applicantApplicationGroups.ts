@@ -8,6 +8,10 @@ export interface ApplicantApplicationBase {
   email: string
   applicantName: string
   phone?: string
+  nationality?: string
+  position?: string
+  jobTitle?: string
+  degree?: string
   cvUrl?: string
   applicationDate: Date | string
   status?: string | null
@@ -19,6 +23,9 @@ export interface GroupedApplicantRow<T extends ApplicantApplicationBase> {
   applicantName: string
   email: string
   phone: string
+  nationality?: string
+  position?: string
+  degree?: string
   cvUrl?: string
   applicationCount: number
   latestApplicationDate: Date | string
@@ -58,6 +65,9 @@ export function groupApplicationsByApplicant<T extends ApplicantApplicationBase>
         applicantName: app.applicantName,
         email: app.email,
         phone: app.phone || '',
+        nationality: app.nationality || '',
+        position: app.position || app.jobTitle || '',
+        degree: app.degree || '',
         cvUrl: app.cvUrl,
         applicationCount: 1,
         latestApplicationDate: app.applicationDate,

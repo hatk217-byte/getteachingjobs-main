@@ -74,8 +74,11 @@
                 <thead>
                   <tr>
                     <th>{{ $t('dashboard.admin.applications.table.candidate') }}</th>
+                    <th>Nationality</th>
+                    <th>Position</th>
+                    <th>Degree</th>
                     <th>{{ $t('dashboard.admin.applications.table.email') }}</th>
-                    <th>SĐT</th>
+                    <th>Phone</th>
                     <th>{{ $t('dashboard.admin.applications.table.cv') }}</th>
                     <th>{{ $t('dashboard.admin.applications.table.applicationCount') }}</th>
                     <th>{{ $t('dashboard.admin.applications.table.latestApplication') }}</th>
@@ -83,7 +86,7 @@
                 </thead>
                 <tbody data-candidates-rows="">
                   <tr v-if="paginatedApplicants.length === 0">
-                    <td colspan="6" class="employer-candidates-empty-cell">
+                    <td colspan="9" class="employer-candidates-empty-cell">
                       {{ $t('dashboard.main.applicationsTable.noApplications') }}
                     </td>
                   </tr>
@@ -99,12 +102,15 @@
                           class="employer-candidate-name-btn"
                           @click="viewCandidate(candidate)"
                         >
-                          <strong>{{ candidate.applicantName || '–' }}</strong>
+                          <strong>{{ candidate.applicantName || '-' }}</strong>
                         </button>
                       </div>
                     </td>
-                    <td>{{ candidate.email || '–' }}</td>
-                    <td>{{ candidate.phone || '–' }}</td>
+                    <td>{{ candidate.nationality || '-' }}</td>
+                    <td>{{ candidate.position || '-' }}</td>
+                    <td>{{ candidate.degree || '-' }}</td>
+                    <td>{{ candidate.email || '-' }}</td>
+                    <td>{{ candidate.phone || '-' }}</td>
                     <td>
                       <a
                         v-if="candidate.cvUrl"
