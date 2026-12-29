@@ -293,30 +293,6 @@ export const TEACHER_SERVICES: Record<string, ServiceDetail> = {
         'Transparent quote provided after document review and consultation.',
       ],
     },
-    targetAudience: [
-      'Teachers with a degree from any country. We check the route for your country.',
-      'Teachers needing TEFL, TESOL, CELTA, or teaching certificate verification',
-      'Educators with foreign home-country police clearances (issued within 6 months of submission)',
-      'Teachers already in Vietnam who need home-country Apostille or consular guidance',
-    ],
-    keyDeliverables: [
-      {
-        title: 'Apostille & Consular Legalization Routing',
-        desc: 'We verify whether your home country falls under the Hague Apostille Convention or requires traditional consular legalization.',
-      },
-      {
-        title: 'Home-Country Apostille Assistance',
-        desc: 'Guidance and processing for authenticating your educational degrees and police checks in the country of issue.',
-      },
-      {
-        title: 'Certified Vietnamese Translation',
-        desc: 'Certified Vietnamese translation used with your Apostille or legalized document.',
-      },
-      {
-        title: 'Route & Exemption Verification',
-        desc: 'We check if your document needs an Apostille, consular legalization, or neither.',
-      },
-    ],
     requiredDocuments: [
       'University degree: Send a clear scan first. We will tell you if you need an original, a certified copy, or a notary step.',
       'TEFL / TESOL / CELTA certificate',
