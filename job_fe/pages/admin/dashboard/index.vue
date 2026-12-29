@@ -201,6 +201,7 @@
 <script setup lang="ts">
 import { USER_ROLES } from '~/constants/roles'
 import { ROUTE_PAGE } from '~/constants/route-page'
+import { DEMO_ADMIN_USER } from '~/data/demo-mock-data'
 import DashboardAdminImportExcel from '~/components/dashboard/DashboardAdminImportExcel.vue'
 
 definePageMeta({
@@ -412,6 +413,11 @@ watch(activeView, (view) => {
 
 onMounted(() => {
   syncViewFromRoute()
+
+  const isDemoMode = !config.public.apiUrl || String(config.public.apiUrl).trim() === ''
+  if (isDemoMode && !isAdmin.value) {
+    authStore.setUser(DEMO_ADMIN_USER as any)
+  }
 
   if (!isAdmin.value) {
     router.replace(ROUTE_PAGE.HOME)

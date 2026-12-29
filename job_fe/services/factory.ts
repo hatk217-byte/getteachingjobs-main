@@ -1,10 +1,13 @@
 import type { FetchOptions as FetchOptionsSystem } from 'ofetch'
 import { sortResponseListsByCreateDateDesc } from '~/utils/sortResponseListsByCreateDate'
+import { handleDemoMockRequest } from '~/utils/demoMockApi'
 
 export default class FetchFactory {
   protected instance: any
+  protected isDemoMode: boolean
 
   constructor(baseURL: string) {
+    this.isDemoMode = !baseURL || String(baseURL).trim() === ''
     this.instance = $fetch.create({
       baseURL,
       retry: 3,
@@ -66,6 +69,9 @@ export default class FetchFactory {
   handleError(_res: unknown) {}
 
   get<T = any>(url: string, options?: FetchOptionsSystem): Promise<T> {
+    if (this.isDemoMode && !url.startsWith('http')) {
+      return handleDemoMockRequest('GET', url, options)
+    }
     return this.instance(url, {
       method: 'GET',
       ...options,
@@ -75,6 +81,9 @@ export default class FetchFactory {
   }
 
   post<T = any>(url: string, options?: FetchOptionsSystem): Promise<T> {
+    if (this.isDemoMode && !url.startsWith('http')) {
+      return handleDemoMockRequest('POST', url, options)
+    }
     return this.instance(url, {
       method: 'POST',
       ...options,
@@ -84,6 +93,9 @@ export default class FetchFactory {
   }
 
   put<T = any>(url: string, options?: FetchOptionsSystem): Promise<T> {
+    if (this.isDemoMode && !url.startsWith('http')) {
+      return handleDemoMockRequest('PUT', url, options)
+    }
     return this.instance(url, {
       method: 'PUT',
       ...options,
@@ -93,6 +105,9 @@ export default class FetchFactory {
   }
 
   delete<T = any>(url: string, options?: FetchOptionsSystem): Promise<T> {
+    if (this.isDemoMode && !url.startsWith('http')) {
+      return handleDemoMockRequest('DELETE', url, options)
+    }
     return this.instance(url, {
       method: 'DELETE',
       ...options,
@@ -102,6 +117,9 @@ export default class FetchFactory {
   }
 
   patch<T = any>(url: string, options?: FetchOptionsSystem): Promise<T> {
+    if (this.isDemoMode && !url.startsWith('http')) {
+      return handleDemoMockRequest('PATCH', url, options)
+    }
     return this.instance(url, {
       method: 'PATCH',
       ...options,
