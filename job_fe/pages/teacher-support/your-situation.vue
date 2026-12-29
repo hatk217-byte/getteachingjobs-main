@@ -75,27 +75,10 @@
                   </div>
                 </div>
 
-                <!-- 2. Nationality (Searchable Dropdown matching site format) -->
-                <div class="ts-form-group">
-                  <label for="ts-nationality">
-                    2. Your Nationality <span class="req">*</span>
-                  </label>
-                  <v-select
-                    id="ts-nationality"
-                    v-model="form.nationality"
-                    :options="nationalityOptions"
-                    taggable
-                    searchable
-                    class="ts-vselect"
-                    placeholder="Select or type your nationality (e.g. Philippines, South Africa, UK, USA...)"
-                    :disabled="submitting"
-                  />
-                </div>
-
-                <!-- 3. What service do you need help with? (Multiple Choice v-select) -->
+                <!-- 2. What service do you need help with? (Multiple Choice v-select) -->
                 <div class="ts-form-group">
                   <label for="service-select">
-                    3. Service(s) you need help with <span class="req">*</span>
+                    2. Service(s) you need help with <span class="req">*</span>
                   </label>
                   <v-select
                     id="service-select"
@@ -109,7 +92,7 @@
                   />
                 </div>
 
-                <!-- 4. Full Name -->
+                <!-- 3. Full Name -->
                 <div class="ts-form-group">
                   <label for="ts-fullname">
                     Your Full Name <span class="req">*</span>
@@ -120,6 +103,23 @@
                     type="text"
                     placeholder="e.g. John Michael Doe"
                     autocomplete="name"
+                    :disabled="submitting"
+                  />
+                </div>
+
+                <!-- 4. Nationality (Searchable Dropdown matching site format) -->
+                <div class="ts-form-group">
+                  <label for="ts-nationality">
+                    Your Nationality <span class="req">*</span>
+                  </label>
+                  <v-select
+                    id="ts-nationality"
+                    v-model="form.nationality"
+                    :options="nationalityOptions"
+                    taggable
+                    searchable
+                    class="ts-vselect"
+                    placeholder="Select or type your nationality (e.g. Philippines, South Africa, UK, USA...)"
                     :disabled="submitting"
                   />
                 </div>

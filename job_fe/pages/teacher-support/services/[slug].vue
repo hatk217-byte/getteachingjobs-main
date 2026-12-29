@@ -310,7 +310,23 @@
                     </div>
                   </div>
 
-                  <!-- 2. Nationality -->
+                  <!-- 2. Full Name -->
+                  <div class="ts-form-group">
+                    <label for="side-fullname">
+                      Your Full Name <span class="req">*</span>
+                    </label>
+                    <input
+                      id="side-fullname"
+                      v-model="form.fullName"
+                      type="text"
+                      placeholder="e.g. John Michael Doe"
+                      autocomplete="name"
+                      required
+                      :disabled="submitting"
+                    />
+                  </div>
+
+                  <!-- 3. Nationality -->
                   <div class="ts-form-group">
                     <label for="side-nationality">
                       Your Nationality <span class="req">*</span>
@@ -323,22 +339,6 @@
                       searchable
                       class="ts-vselect"
                       placeholder="Select or type your nationality (e.g. Philippines, South Africa, UK, USA...)"
-                      :disabled="submitting"
-                    />
-                  </div>
-
-                  <!-- 3. Full Name -->
-                  <div class="ts-form-group">
-                    <label for="side-fullname">
-                      Your Full Name <span class="req">*</span>
-                    </label>
-                    <input
-                      id="side-fullname"
-                      v-model="form.fullName"
-                      type="text"
-                      placeholder="e.g. John Michael Doe"
-                      autocomplete="name"
-                      required
                       :disabled="submitting"
                     />
                   </div>
