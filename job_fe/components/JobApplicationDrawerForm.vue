@@ -124,17 +124,92 @@
       <p v-if="fieldErrors.phone" class="apply-modal-field-error" role="alert">
         {{ fieldErrors.phone }}
       </p>
+      <div class="apply-chat-apps-row">
+        <span class="chat-apps-hint">Available on:</span>
+        <label class="chat-app-pill" :class="{ 'is-active': form.chatApps.includes('WhatsApp') }">
+          <input
+            type="checkbox"
+            value="WhatsApp"
+            :checked="form.chatApps.includes('WhatsApp')"
+            @change="toggleChatApp('WhatsApp')"
+          />
+          <span>WhatsApp</span>
+        </label>
+        <label class="chat-app-pill" :class="{ 'is-active': form.chatApps.includes('Zalo') }">
+          <input
+            type="checkbox"
+            value="Zalo"
+            :checked="form.chatApps.includes('Zalo')"
+            @change="toggleChatApp('Zalo')"
+          />
+          <span>Zalo</span>
+        </label>
+        <label class="chat-app-pill" :class="{ 'is-active': form.chatApps.includes('None') }">
+          <input
+            type="checkbox"
+            value="None"
+            :checked="form.chatApps.includes('None')"
+            @change="toggleChatApp('None')"
+          />
+          <span>None</span>
+        </label>
+      </div>
     </label>
 
-    <!-- 5. COVER LETTER -->
+    <!-- 4.5 CURRENT LOCATION -->
+    <div class="apply-modal-field">
+      <span class="field-label">Current Location</span>
+      <div class="apply-location-toggle">
+        <label class="loc-pill" :class="{ 'is-active': form.locationType === 'inside' }">
+          <input
+            v-model="form.locationType"
+            type="radio"
+            value="inside"
+            @change="form.locationDetail = ''"
+          />
+          <span>Inside Vietnam</span>
+        </label>
+        <label class="loc-pill" :class="{ 'is-active': form.locationType === 'outside' }">
+          <input
+            v-model="form.locationType"
+            type="radio"
+            value="outside"
+            @change="form.locationDetail = ''"
+          />
+          <span>Outside Vietnam</span>
+        </label>
+      </div>
+      <div class="mt-2">
+        <v-select
+          v-if="form.locationType === 'inside'"
+          v-model="form.locationDetail"
+          :options="vietnamCityOptions"
+          searchable
+          taggable
+          class="apply-vselect"
+          placeholder="Select or type city / province in Vietnam"
+        />
+        <v-select
+          v-else
+          v-model="form.locationDetail"
+          :options="countryList"
+          searchable
+          taggable
+          class="apply-vselect"
+          placeholder="Select or type your current country"
+        />
+      </div>
+    </div>
+
+    <!-- 5. NOTE / BRIEF INTRODUCTION -->
     <label class="apply-modal-field apply-modal-field-textarea">
-      <span class="field-label">Cover Letter / Introduction (Optional)</span>
+      <span class="field-label">Note / Brief Introduction (Optional)</span>
       <div class="field-textarea-wrap">
         <textarea
           v-model="form.coverLetter"
           rows="3"
           maxlength="1000"
-          placeholder="Tell the school more about your teaching background, certifications, and teaching philosophy..."
+          placeholder="Add a brief note or introduction about your teaching background, certifications, and availability..."
         />
         <div class="apply-textarea-counter">{{ coverLetterCount }} / 1000</div>
       </div>
@@ -172,12 +247,32 @@
 </template>
 
 <script setup lang="ts">
+import { NATIONALITY_OPTIONS } from '@/data/nationalities'
 import {
   handleAuthFullNameInput,
   validateAuthEmail,
   validateAuthFullName,
   validateAuthPhone,
 } from '~/utils/auth-field-validation'
+
+const countryList = NATIONALITY_OPTIONS
+
+const vietnamCityOptions = [
+  'Hanoi',
+  'Ho Chi Minh City',
+  'Da Nang',
+  'Hai Phong',
+  'Can Tho',
+  'Nha Trang',
+  'Vung Tau',
+  'Binh Duong',
+  'Dong Nai',
+  'Hue',
+  'Da Lat',
+  'Quang Ninh (Ha Long)',
+  'Bac Ninh',
+  'Other City / Province',
+]
 
 interface Props {
   userInfo?: {
@@ -224,11 +319,29 @@ const form = reactive({
   fullName: '',
   email: '',
   phone: '',
+  chatApps: ['WhatsApp'] as string[],
+  locationType: 'inside' as 'inside' | 'outside',
+  locationDetail: '',
   cvFile: null as File | null,
   cvUrl: null as string | null,
   coverLetter: '',
   coverLetterUrl: null as string | null,
 })
+
+function toggleChatApp(app: 'WhatsApp' | 'Zalo' | 'None') {
+  if (app === 'None') {
+    form.chatApps = form.chatApps.includes('None') ? [] : ['None']
+    return
+  }
+  const next = form.chatApps.filter(a => a !== 'None')
+  const idx = next.indexOf(app)
+  if (idx >= 0) {
+    next.splice(idx, 1)
+  } else {
+    next.push(app)
+  }
+  form.chatApps = next
+}
 
 const isFullNameDisabled = computed(() => {
   const value = props.userInfo?.fullName?.trim() || ''
@@ -393,15 +506,107 @@ function onCvSelected(e: Event) {
 function submit() {
   validateAllFields()
   if (!isValid.value || !termsAgreed.value || props.loading) return
+
+  const metaLines: string[] = []
+  if (form.chatApps.length > 0) {
+    metaLines.push(`Contact Apps: ${form.chatApps.join(', ')}`)
+  }
+  const locScope = form.locationType === 'inside' ? 'Inside Vietnam' : 'Outside Vietnam'
+  metaLines.push(
+    `Current Location: ${locScope}${form.locationDetail ? ` - ${form.locationDetail}` : ''}`,
+  )
+  const combinedCoverLetter = [metaLines.join(' | '), form.coverLetter.trim()]
+    .filter(Boolean)
+    .join('\n\n')
+
   emit('submit', {
     fullName: form.fullName,
     phone: form.phone,
     email: form.email,
     cvFile: form.cvFile,
     cvUrl: form.cvUrl,
-    coverLetter: form.coverLetter,
+    coverLetter: combinedCoverLetter,
     coverLetterFile: null,
     coverLetterUrl: form.coverLetterUrl,
   })
 }
 </script>
+
+<style scoped lang="scss">
+.apply-chat-apps-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+
+  .chat-apps-hint {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #64748b;
+    margin-right: 2px;
+  }
+
+  .chat-app-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    input {
+      width: 14px;
+      height: 14px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    &.is-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+  }
+}
+
+.apply-location-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .loc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    input {
+      width: 15px;
+      height: 15px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    &.is-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+  }
+}
+</style>
