@@ -15,15 +15,15 @@
         &times;
       </button>
 
-      <div class="slide-in-badge">FREE 1-ON-1 CONSULTATION</div>
+      <div class="slide-in-badge">Free 1:1 consultation</div>
       <h4 class="slide-in-title">Planning to teach in Vietnam?</h4>
       <p class="slide-in-desc">
-        Get a free pre-check on your Degree, Apostille, Visa, and Work Permit requirements before you apply or relocate.
+        We'll walk you through the paperwork.
       </p>
 
       <div class="slide-in-actions">
         <NuxtLink to="/teacher-support#assessment-form" class="slide-in-cta" @click="dismiss">
-          <span>Check My Documents (Free) &rarr;</span>
+          <span>Get my free check &rarr;</span>
         </NuxtLink>
         <NuxtLink to="/teacher-support" class="slide-in-secondary" @click="dismiss">
           Explore Services
