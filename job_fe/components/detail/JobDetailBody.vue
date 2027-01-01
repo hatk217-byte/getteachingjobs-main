@@ -269,7 +269,14 @@
                 <span v-else>{{ companyLogoLetters }}</span>
               </div>
               <div class="sidebar-company-meta">
-                <h4 class="sidebar-company-title">{{ job.companyName }}</h4>
+                <NuxtLink
+                  v-if="job.companyId"
+                  :to="`/companies/${job.companyId}`"
+                  class="sidebar-company-title hover:text-blue-600 transition-colors"
+                >
+                  {{ job.companyName }}
+                </NuxtLink>
+                <h4 v-else class="sidebar-company-title">{{ job.companyName }}</h4>
                 <span class="job-vldl-badge-verified">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
@@ -290,18 +297,6 @@
               </svg>
               <span>{{ fullLocationText }}</span>
             </div>
-
-            <NuxtLink
-              v-if="job.companyId"
-              :to="`/companies/${job.companyId}`"
-              class="sidebar-company-link"
-            >
-              <span>View School Profile</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </NuxtLink>
           </section>
 
           <!-- Sidebar Card 2: Notice for Applicants -->
