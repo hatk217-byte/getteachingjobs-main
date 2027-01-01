@@ -542,7 +542,7 @@
       "firstNamePlaceholder": "John",
       "lastNamePlaceholder": "Smith",
       "phonePlaceholder": "e.g. +84 912 345 678",
-      "emailPlaceholder": "e.g. teacher@example.com",
+      "emailPlaceholder": "e.g. teacher{'@'}example.com",
       "required": "Required",
       "cvUpload": "Resume / CV",
       "cvUploadDescription": "Upload your updated Resume / CV (PDF, DOCX up to 5MB)",
