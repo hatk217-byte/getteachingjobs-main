@@ -553,8 +553,21 @@
                       </div>
                     </div>
 
-                    <!-- ESL Specific Overview Fields: Work Mode, Vacancies, Start Date -->
-                    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <!-- Optional Details Toggle: Work Mode, Vacancies, Start Date, Contract Length, Working Schedule -->
+                    <div class="mt-4">
+                      <button
+                        type="button"
+                        class="optional-fields-toggle"
+                        @click="showAdditionalBasicFields = !showAdditionalBasicFields"
+                      >
+                        <span>
+                          {{ showAdditionalBasicFields ? '- Hide additional details' : '+ Add schedule, contract & start date (optional)' }}
+                        </span>
+                      </button>
+
+                      <div v-show="showAdditionalBasicFields" class="mt-4 space-y-4">
+                        <!-- ESL Specific Overview Fields: Work Mode, Vacancies, Start Date -->
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                       <!-- Work Mode -->
                       <div class="employer-field-stack">
                         <label class="employer-input-label">
@@ -645,6 +658,8 @@
                           }"
                           class="w-full text-sm"
                         />
+                      </div>
+                    </div>
                       </div>
                     </div>
 
@@ -1356,6 +1371,7 @@ const teachingCertificateOptions = [
 
 // State for new and refined fields
 const isNegotiable = ref(false)
+const showAdditionalBasicFields = ref(false)
 const jobCurrency = ref('VND')
 const jobSalaryPeriod = ref<number>(1)
 const jobSalaryRateType = ref('Net')
@@ -3278,6 +3294,27 @@ function validateJobFields(): boolean {
 
 .page-job-upload :deep(.job-vselect .v-select .vs__actions) {
   padding-left: 6px;
+}
+
+.optional-fields-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
 }
 
 .salary-comp-box {
