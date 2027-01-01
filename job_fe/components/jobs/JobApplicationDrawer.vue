@@ -10,10 +10,18 @@
         aria-label="Job Application"
       >
         <!-- Header Row (Compact & clean with inline close button) -->
-        <div class="apply-modal-header !py-3.5 !px-5 !items-center">
-          <div class="apply-modal-header-info">
-            <h2 class="!text-[16px] !leading-snug !m-0" :title="job?.title">{{ job?.title || '' }}</h2>
-            <p v-if="job?.companyName" class="!text-[12.5px] !mt-0.5 !mb-0" :title="job.companyName">{{ job.companyName }}</p>
+        <div class="apply-modal-header !py-4 !px-6 !items-center !border-b !border-slate-100">
+          <div class="apply-modal-header-info min-w-0">
+            <h2 class="!text-[17px] !font-bold !text-[#0f274a] !leading-snug !m-0">
+              Apply for this position
+            </h2>
+            <p
+              v-if="job?.title || job?.companyName"
+              class="!text-[12.5px] !text-slate-500 !mt-0.5 !mb-0 truncate"
+              :title="[job?.title, job?.companyName].filter(Boolean).join(' · ')"
+            >
+              {{ [job?.title, job?.companyName].filter(Boolean).join(' · ') }}
+            </p>
           </div>
 
           <button

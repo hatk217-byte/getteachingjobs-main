@@ -1,20 +1,18 @@
 <template>
   <form class="apply-modal-form" @submit.prevent="submit">
-    <!-- 1. CV CỦA BẠN (Compact single-row card) -->
-    <section class="apply-vldl-cv-box is-compact-cv">
-      <div class="compact-cv-row">
+    <!-- 1. RESUME / CV (Label above + clean compact upload bar) -->
+    <div class="apply-modal-field">
+      <span class="field-label">Resume / CV <span class="is-required">*</span></span>
+      <div class="compact-cv-box" :class="{ 'has-file': hasCvFile }">
         <div class="compact-cv-left">
-          <h3 class="apply-vldl-cv-title !m-0">Resume / CV <span class="is-required">*</span></h3>
-          <p v-if="!hasCvFile" class="apply-vldl-cv-hint !m-0">
-            PDF, DOC, DOCX, max 3 MB
-          </p>
-          <div v-else class="compact-cv-file">
-            <strong class="apply-vldl-cv-name">{{ cvFileName }}</strong>
-            <span class="apply-vldl-cv-status">✓ {{ form.cvFile ? 'Selected' : 'Uploaded' }}</span>
-          </div>
+          <template v-if="hasCvFile">
+            <strong class="compact-cv-name">{{ cvFileName }}</strong>
+            <span class="compact-cv-status">✓ {{ form.cvFile ? 'Selected' : 'Uploaded' }}</span>
+          </template>
+          <span v-else class="compact-cv-hint">PDF, DOC, DOCX, max 3 MB</span>
         </div>
 
-        <label :class="hasCvFile ? 'apply-vldl-change-cv-btn' : 'apply-vldl-upload-btn'" class="compact-cv-btn">
+        <label class="compact-cv-btn" :class="{ 'is-change': hasCvFile }">
           <input
             ref="cvInput"
             type="file"
@@ -25,9 +23,8 @@
           <span>{{ hasCvFile ? 'Change' : 'Upload CV' }}</span>
         </label>
       </div>
-
-      <p v-if="cvError" class="apply-modal-field-error !mt-1.5" role="alert">{{ cvError }}</p>
-    </section>
+      <p v-if="cvError" class="apply-modal-field-error" role="alert">{{ cvError }}</p>
+    </div>
 
     <!-- 2 & 3. FULL NAME + EMAIL (2-column compact row) -->
     <div class="apply-two-col-row">
@@ -501,60 +498,103 @@ function submit() {
 
 <style scoped lang="scss">
 .apply-modal-form {
-  gap: 12px !important;
+  gap: 14px !important;
+  padding: 18px 24px 24px !important;
+
+  :deep(.field-input-wrap input) {
+    height: 40px !important;
+    padding: 0 12px !important;
+    line-height: 40px !important;
+    font-size: 13.5px !important;
+    border-radius: 10px !important;
+  }
+
+  :deep(.field-textarea-wrap textarea) {
+    padding: 10px 12px !important;
+    font-size: 13.5px !important;
+    border-radius: 10px !important;
+  }
 }
 
-.is-compact-cv {
-  padding: 12px 14px !important;
-  border-radius: 12px !important;
-}
-
-.compact-cv-row {
+.compact-cv-box {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &.has-file {
+    border-style: solid;
+    border-color: #bfdbfe;
+    background: #eff6ff;
+  }
 }
 
 .compact-cv-left {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.compact-cv-file {
-  display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
+  font-size: 13px;
+}
+
+.compact-cv-hint {
+  color: #64748b;
   font-size: 12.5px;
+}
 
-  .apply-vldl-cv-name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+.compact-cv-name {
+  color: #0f274a;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-  .apply-vldl-cv-status {
-    color: #16a34a;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
+.compact-cv-status {
+  color: #16a34a;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .compact-cv-btn {
-  padding: 7px 14px !important;
-  font-size: 12.5px !important;
-  border-radius: 8px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
   flex-shrink: 0;
-  margin: 0 !important;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #1d4ed8;
+  }
+
+  &.is-change {
+    background: #ffffff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+
+    &:hover {
+      background: #dbeafe;
+    }
+  }
 }
 
 .apply-two-col-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
 
   @media (max-width: 520px) {
     grid-template-columns: 1fr;
