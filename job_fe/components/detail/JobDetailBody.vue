@@ -172,12 +172,7 @@
                 class="overview-wide-item"
               >
                 <span class="overview-grid-label">{{ item.label }}</span>
-                <div v-if="item.tags && item.tags.length" class="overview-tag-list">
-                  <span v-for="tag in item.tags" :key="tag" class="overview-tag">
-                    {{ tag }}
-                  </span>
-                </div>
-                <span v-else class="overview-grid-value">{{ item.value }}</span>
+                <span class="overview-grid-value">{{ item.value }}</span>
               </div>
             </div>
           </section>
@@ -696,8 +691,8 @@ const copyShareLink = async () => {
 
 .overview-grid-value {
   font-size: 14px;
-  font-weight: 400;
-  color: #1e293b;
+  font-weight: 500;
+  color: #0f172a;
   line-height: 1.5;
 
   &.is-highlight {
