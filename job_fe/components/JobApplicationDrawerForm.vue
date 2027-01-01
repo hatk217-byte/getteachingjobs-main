@@ -203,7 +203,7 @@
 
     <!-- 5. NOTE / BRIEF INTRODUCTION -->
     <label class="apply-modal-field apply-modal-field-textarea">
-      <span class="field-label">Note / Brief Introduction (Optional)</span>
+      <span class="field-label">Note / Brief Introduction</span>
       <div class="field-textarea-wrap">
         <textarea
           v-model="form.coverLetter"
