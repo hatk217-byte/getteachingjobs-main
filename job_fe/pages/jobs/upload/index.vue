@@ -3308,9 +3308,10 @@ function validateJobFields(): boolean {
 }
 
 .salary-negotiable-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
@@ -3323,9 +3324,10 @@ function validateJobFields(): boolean {
 }
 
 .salary-negotiable-checkbox {
-  width: 15px;
-  height: 15px;
-  margin: 0;
+  width: 15px !important;
+  height: 15px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
   accent-color: #2563eb;
   cursor: pointer;
 }
