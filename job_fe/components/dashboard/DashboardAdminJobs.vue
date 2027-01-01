@@ -317,7 +317,7 @@
                 v-if="companySelectItems.length > 0"
                 v-model="selectedCompanyId"
                 :items="companySelectItems"
-                placeholder="Chọn công ty..."
+                placeholder="Select school or center"
                 searchable
                 :ui="companySelectMenuUi"
                 class="w-full employer-admin-job-drawer-company-select"

@@ -242,7 +242,7 @@
                           id="new-school-mst"
                           v-model.trim="companyAdd.mst"
                           variant="outline"
-                          placeholder="Tax code or registration number (if any)"
+                          placeholder="Tax ID (optional)"
                           :ui="{ root: 'w-full', base: 'h-11 rounded-xl w-full text-[15px]' }"
                         />
                       </div>
@@ -306,7 +306,7 @@
                         v-model="schoolSearchQuery"
                         type="text"
                         class="school-search-native-input"
-                        placeholder="Type school name (e.g. Pathway, Vinschool, Apollo, ILA...)"
+                        placeholder="Enter school or center name"
                         autocomplete="off"
                         @input="onSearchSchoolInput"
                         @focus="onSearchInputFocus"
@@ -440,7 +440,7 @@
                         v-model="job.detailDescription"
                         class="w-full rich-text-content"
                         :class="{ 'ring-1 ring-red-300': jobErrors.detailDescription }"
-                        placeholder="Enter job description & responsibilities"
+                        placeholder="Describe key responsibilities"
                       />
                       <p v-if="jobErrors.detailDescription" class="mt-1 text-sm !text-red-500">{{ jobErrors.detailDescription }}</p>
                     </div>

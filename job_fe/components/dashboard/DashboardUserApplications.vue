@@ -24,7 +24,7 @@
         <input
           v-model="searchQuery"
           type="text"
-          placeholder="Tìm kiếm vị trí hoặc công ty đã ứng tuyển"
+          placeholder="Search applied jobs or schools"
           data-candidate-jobs-search=""
         >
       </label>

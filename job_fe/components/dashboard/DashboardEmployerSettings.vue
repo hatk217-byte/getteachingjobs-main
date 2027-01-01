@@ -62,7 +62,7 @@
                   <input
                     v-model="accountForm.fullName"
                     type="text"
-                    placeholder="Nhập họ và tên"
+                    placeholder="Full name"
                     data-settings-full-name=""
                     required
                   >
@@ -73,7 +73,7 @@
                   <input
                     v-model="accountForm.username"
                     type="text"
-                    placeholder="Nhập tên đăng nhập"
+                    placeholder="Username"
                     data-settings-username=""
                     required
                   >
@@ -85,7 +85,7 @@
                 <input
                   v-model="accountForm.phoneNumber"
                   type="tel"
-                  placeholder="Nhập số điện thoại"
+                  placeholder="Phone number"
                   data-settings-phone=""
                 >
               </label>
@@ -147,7 +147,7 @@
                   <input
                     v-model="passwordForm.currentPassword"
                     type="password"
-                    placeholder="Mật khẩu cũ"
+                    placeholder="Current password"
                     data-settings-current-password=""
                     required
                     autocomplete="current-password"
@@ -159,7 +159,7 @@
                   <input
                     v-model="passwordForm.newPassword"
                     type="password"
-                    placeholder="Mật khẩu mới"
+                    placeholder="New password"
                     data-settings-new-password=""
                     required
                     autocomplete="new-password"
@@ -172,7 +172,7 @@
                 <input
                   v-model="passwordForm.confirmPassword"
                   type="password"
-                  placeholder="Xác nhận mật khẩu mới"
+                  placeholder="Confirm new password"
                   data-settings-confirm-password=""
                   required
                   autocomplete="new-password"

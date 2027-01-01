@@ -240,7 +240,7 @@
   },
   "companies": {
     "search": {
-      "placeholder": "Search schools, language centers, academies...",
+      "placeholder": "Search schools or centers",
       "organizationType": "Institution Type"
     },
     "jobs": "Jobs",
@@ -260,7 +260,7 @@
       "title1": "Get teaching jobs",
       "title2": "in Vietnam?",
       "subtitle": "The leading teaching job portal in Vietnam. Connect with top accredited international schools, bilingual academies, and language centers nationwide.",
-      "searchPlaceholder": "Search job titles, subjects, keywords...",
+      "searchPlaceholder": "Search jobs or subjects",
       "searchButton": "Search",
       "allLocations": "All Locations"
     },
@@ -324,8 +324,8 @@
     "subheadline": "Search your career opportunity through 12,800 jobs",
     "search": {
       "placeholderKeyword": "Enter job title, keywords or school",
-      "placeholderCategory": "Subject / Category",
-      "placeholderLocation": "City / Province",
+      "placeholderCategory": "All subjects",
+      "placeholderLocation": "All locations",
       "placeholderOrganizationType": "Institution Type",
       "button": "Search",
       "placeholderOrganizationTypeAll": "Select institution type"
@@ -364,8 +364,8 @@
     "filters": {
       "searchByKeywords": "Search by Keywords",
       "placeholderKeyword": "Enter job title, keywords or school",
-      "placeholderCategory": "Subject / Category",
-      "placeholderLocation": "City / Province"
+      "placeholderCategory": "All subjects",
+      "placeholderLocation": "All locations"
     },
     "results": {
       "showingJobs": "Showing {count} jobs",
@@ -445,7 +445,7 @@
       "detailAddressLabel": "Detailed Address / Campus",
       "mandatoryChar": "*",
       "nameJobLabel": "Job Title",
-      "nameJobPlaceHolder": "e.g. Native English Teacher (Full-time / High School)",
+      "nameJobPlaceHolder": "e.g. English Teacher",
       "detailJobLabel": "Job Description & Responsibilities",
       "emailJobLabel": "Contact / HR Email",
       "emailJobPlaceholder": "hr{'@'}school.edu.vn",
@@ -465,7 +465,7 @@
       "experienceLabel": "Experience Required",
       "benefitLabel": "Teacher Benefits",
       "addressJobLabel": "Work Location / Campus Address",
-      "addressJobPlaceholder": "e.g. 123 Nguyen Thi Minh Khai, District 1, HCMC",
+      "addressJobPlaceholder": "e.g. District 1, HCMC",
       "subAddressJobLabel": "Specific Ward / District",
       "locationJobLabel": "City / Province",
       "agreeUploadJobLabel": "I agree to the",
@@ -497,11 +497,11 @@
       "vacanciesLabel": "Number of Vacancies",
       "vacanciesPlaceholder": "e.g. 2 teachers",
       "startDateLabel": "Start Date",
-      "startDatePlaceholder": "e.g. Immediate / August 2026",
+      "startDatePlaceholder": "e.g. August 2026",
       "contractLengthLabel": "Contract Length",
       "contractLengthPlaceholder": "e.g. 1 Year (Renewable)",
       "workingScheduleLabel": "Working Schedule & Teaching Hours",
-      "workingSchedulePlaceholder": "e.g. 18-20 teaching hours/week, Mon-Fri",
+      "workingSchedulePlaceholder": "e.g. 20 hours per week, Mon-Fri",
       "workModeLabel": "Work Mode",
       "chooseWorkMode": "Select work mode",
       "schoolTypeLabel": "School Type",
@@ -511,7 +511,7 @@
       "nationalityPreferenceLabel": "Native / Nationality Preference",
       "chooseNationalityPreference": "Select nationality preference",
       "certificatesLabel": "Teaching Certificates Required / Preferred",
-      "chooseCertificates": "Select teaching certificates (Multiple choice)",
+      "chooseCertificates": "Select certificates",
       "backToStep1": "Back to School Information"
     },
     "editJob": {
@@ -550,7 +550,7 @@
       "or": "or",
       "cvUploadButton": "Choose Resume File",
       "coverLetter": "Cover Letter / Introduction",
-      "coverLetterPlaceholder": "Introduce your teaching experience, philosophy, certifications, and availability...",
+      "coverLetterPlaceholder": "Briefly introduce your background and availability",
       "coverLetterUpload": "Upload Cover Letter (Optional)",
       "coverLetterUploadLimit": "Max file size: 5MB",
       "termsAgreement": "By submitting, you agree to our",
@@ -619,7 +619,7 @@
     "action": {
       "inputMST": "School / Institution Tax Code",
       "placeHolderMST": "Enter Tax Code",
-      "placeHolderInputName": "Nhập tên công ty"
+      "placeHolderInputName": "Enter school or center name"
     },
     "form": {
       "stepCompany": "School / Institution",
@@ -635,17 +635,17 @@
       "logoBadge": "Logo",
       "insightLabel": "Mission & Vision",
       "descLabel": "Giới thiệu công ty",
-      "descPlaceholder": "Brief overview of school mission, curriculum, teaching environment, and highlights...",
+      "descPlaceholder": "Brief overview of your school and curriculum",
       "overviewLabel": "Tổng quan",
-      "overviewPlaceholder": "Detailed overview: student body, school facilities, faculty, academic goals...",
+      "overviewPlaceholder": "Share facilities, student body, and teaching culture",
       "confirmNext": "Confirm & Continue",
       "createSuccess": "School profile created successfully.",
       "createFailed": "Failed to create school profile. Please try again.",
       "backToList": "Back to List",
       "createBtn": "Create School Profile",
       "placeholderInsight": "School Mission & Vision",
-      "placeholderName": "Nhập tên công ty",
-      "placeholderAddress": "Enter campus address or main office...",
+      "placeholderName": "Enter school or center name",
+      "placeholderAddress": "Enter campus or office address",
       "placeholderFounded": "VD: 2008",
       "placeholderCompanySize": "Select school size",
       "placeholderEmail": "Enter your email",
@@ -716,7 +716,7 @@
         "title": "Company",
         "description": "Manage all registered schools and institutions in the system",
         "welcome": "Welcome, System Admin",
-        "searchPlaceholder": "Search by school name, Tax ID, or Email",
+        "searchPlaceholder": "Search school, Tax ID, or email",
         "filterFeature": "Feature",
         "filterBanner": "Banner",
         "newCompany": "Thêm công ty",
@@ -796,7 +796,7 @@
       "applications": {
         "title": "Applications",
         "welcome": "Welcome, System Admin",
-        "searchPlaceholder": "Search by applicant name, position, school, email, phone...",
+        "searchPlaceholder": "Search applicant, job, or school",
         "filterExpertise": "CANDIDATE EXPERTISE",
         "filterLocation": "LOCATION",
         "filterAll": "All",
@@ -837,9 +837,9 @@
           "current": "Current Password",
           "currentPlaceholder": "Current password",
           "new": "Mật khẩu mới",
-          "newPlaceholder": "Mật khẩu mới",
+          "newPlaceholder": "New password",
           "confirm": "Confirm mật khẩu mới",
-          "confirmPlaceholder": "Confirm mật khẩu mới",
+          "confirmPlaceholder": "Confirm new password",
           "change": "Change Password",
           "changing": "Changing..."
         }
@@ -908,7 +908,7 @@
           "title": "Title",
           "titlePlaceholder": "Enter article title...",
           "content": "Nội dung",
-          "contentPlaceholder": "Nhập nội dung blog...",
+          "contentPlaceholder": "Write blog content...",
           "thumbnail": "Featured Image",
           "category": "Category",
           "tags": "Tags",
@@ -931,7 +931,7 @@
       "latestStatusColumn": "Latest Status",
       "latestStatusHint": "Status of the most recent application. Each position has its own status — view and update inside candidate details.",
       "updateLabel": "Update Status",
-      "messagePlaceholder": "Optional notes sent along with email to candidate...",
+      "messagePlaceholder": "Optional note to candidate",
       "save": "Save",
       "saveNote": "Send Note",
       "saving": "Saving...",
@@ -1095,7 +1095,7 @@
       "description": "Manage your CV, teaching credentials, certifications, and cover letters.",
       "coverLetterTitle": "Default Cover Letter",
       "coverLetterDescription": "Write a compelling introduction for your teaching applications.",
-      "coverLetterPlaceholder": "Introduce your educational philosophy, teaching experience, and qualifications...",
+      "coverLetterPlaceholder": "Briefly introduce your teaching experience",
       "saveCoverLetter": "Save Cover Letter",
       "cvTitle": "Resume / Curriculum Vitae",
       "lastModified": "Last updated",
@@ -1116,7 +1116,7 @@
     },
     "candidates": {
       "description": "View applicants who applied to your teaching jobs",
-      "searchPlaceholder": "Search by candidate name, email, or position...",
+      "searchPlaceholder": "Search name, email, or role",
       "fetchFailed": "Unable to load applicants list",
       "viewDetailFeature": "Applicant detail view is under active development",
       "deleteConfirm": "Are you sure you want to delete this application?",
@@ -1162,7 +1162,7 @@
         "modalTitle": "Are you sure you want to delete your profile?",
         "modalSubtitle": "This action is permanent and cannot be undone",
         "passwordLabel": "Please enter your password to confirm:",
-        "passwordPlaceholder": "Nhập mật khẩu ...",
+        "passwordPlaceholder": "Enter your password",
         "passwordError": "Please enter password to confirm",
         "passwordIncorrect": "Incorrect password",
         "agreeTerms": "By clicking here, I agree to the",

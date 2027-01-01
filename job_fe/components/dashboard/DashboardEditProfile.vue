@@ -59,7 +59,7 @@
             v-model.trim="companyForm.taxAddress"
             class="w-full"
             :ui="{ base: 'h-10 rounded-xl text-[13px]' }"
-            placeholder="Địa chỉ thuế"
+            placeholder="Registered address"
             :disabled="formDisabled"
             readonly
           />

@@ -124,7 +124,7 @@
               v-model="coverLetterDraft"
               rows="4"
               maxlength="1000"
-              placeholder="Giới thiệu bản thân và lý do tại sao bạn sẽ là một ứng viên phù hợp."
+              placeholder="Briefly introduce your background and teaching experience"
               data-candidate-cv-cover-letter=""
             />
             <small data-candidate-cv-count="">{{ coverLetterDraft.length }} / 1000</small>

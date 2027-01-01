@@ -101,7 +101,7 @@
                   v-model.trim="companyAdd.taxAddress"
                   class="w-full"
                   :class="{ 'border-red-500': companyErrors.taxAddress }"
-                  placeholder="Địa chỉ thuế"
+                  placeholder="Registered address"
                   @input="companyErrors.taxAddress = ''"
                 />
                 <p v-if="companyErrors.taxAddress" class="text-red-500 text-sm mt-1">

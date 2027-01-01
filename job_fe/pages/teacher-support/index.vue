@@ -607,7 +607,7 @@
                       taggable
                       searchable
                       class="ts-vselect"
-                      placeholder="Select or type city in Vietnam (Optional)"
+                      placeholder="Select city in Vietnam (optional)"
                       :disabled="submitting"
                     />
                   </div>
@@ -628,7 +628,7 @@
                     multiple
                     :close-on-select="false"
                     class="ts-vselect"
-                    placeholder="Select one or more services (Multiple choice)..."
+                    placeholder="Select services"
                     :disabled="submitting"
                   />
                 </div>
@@ -660,7 +660,7 @@
                     taggable
                     searchable
                     class="ts-vselect"
-                    placeholder="Select or type your nationality (e.g. Philippines, South Africa, UK, USA...)"
+                    placeholder="Select your nationality"
                     :disabled="submitting"
                   />
                 </div>
@@ -767,7 +767,7 @@
                     id="ts-message"
                     v-model="form.message"
                     rows="4"
-                    placeholder="Tell us about your teaching qualifications, current visa validity, target start date, or any specific challenges (optional)..."
+                    placeholder="Share your background, visa status, or target start date (optional)"
                     :disabled="submitting"
                   ></textarea>
                 </div>

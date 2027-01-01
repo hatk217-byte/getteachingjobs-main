@@ -67,7 +67,7 @@
                 v-model="job.detailDescription"
                 class="w-full rich-text-content"
                 :class="{ 'ring-1 ring-red-300': jobErrors.detailDescription }"
-                placeholder="Nhập mô tả công việc"
+                placeholder="Describe key responsibilities"
                 :disabled="isFormDisabled"
                 :readonly="isFormDisabled"
                 @update:model-value="jobErrors.detailDescription = ''"

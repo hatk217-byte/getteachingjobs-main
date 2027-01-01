@@ -19,7 +19,7 @@
             <input
               v-model="searchKeyword"
               type="text"
-              placeholder="Search blog articles, topics, or guides..."
+              placeholder="Search articles or guides"
             />
           </div>
           <button type="submit" class="blog-search-btn">

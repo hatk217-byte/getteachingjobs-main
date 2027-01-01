@@ -112,7 +112,7 @@
         <input
           v-model="form.phone"
           type="tel"
-          placeholder="Enter contact phone number (e.g. +84...)"
+          placeholder="Phone number (e.g. +84...)"
           :disabled="isPhoneDisabled"
           @blur="validateFieldOnBlur('phone')"
           @input="clearFieldError('phone')"
@@ -187,7 +187,7 @@
           searchable
           taggable
           class="apply-vselect"
-          placeholder="Select or type city / province in Vietnam"
+          placeholder="Select city in Vietnam"
         />
         <v-select
           v-else
@@ -196,7 +196,7 @@
           searchable
           taggable
           class="apply-vselect"
-          placeholder="Select or type your current country"
+          placeholder="Select your country"
         />
       </div>
     </div>
@@ -209,7 +209,7 @@
           v-model="form.coverLetter"
           rows="3"
           maxlength="1000"
-          placeholder="Add a brief note or introduction about your teaching background, certifications, and availability..."
+          placeholder="Briefly introduce your background and availability"
         />
         <div class="apply-textarea-counter">{{ coverLetterCount }} / 1000</div>
       </div>

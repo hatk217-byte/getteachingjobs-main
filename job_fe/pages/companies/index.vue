@@ -24,7 +24,7 @@
                 v-model="searchParams.keyword"
                 type="text"
                 name="keyword"
-                placeholder="Search school name, center, or keyword..."
+                placeholder="Search schools or centers"
               >
             </div>
 

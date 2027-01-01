@@ -304,7 +304,7 @@
                         taggable
                         searchable
                         class="ts-vselect"
-                        placeholder="Select or type city in Vietnam (Optional)"
+                        placeholder="Select city in Vietnam (optional)"
                         :disabled="submitting"
                       />
                     </div>
@@ -338,7 +338,7 @@
                       taggable
                       searchable
                       class="ts-vselect"
-                      placeholder="Select or type your nationality (e.g. Philippines, South Africa, UK, USA...)"
+                      placeholder="Select your nationality"
                       :disabled="submitting"
                     />
                   </div>
@@ -445,7 +445,7 @@
                       id="side-message"
                       v-model="form.message"
                       rows="3"
-                      placeholder="Tell us about your teaching qualifications, current visa validity, target start date, or any specific challenges (optional)..."
+                      placeholder="Share your background, visa status, or target start date (optional)"
                       :disabled="submitting"
                     />
                   </div>

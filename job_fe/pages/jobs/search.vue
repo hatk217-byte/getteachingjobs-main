@@ -35,7 +35,7 @@
                   multiple
                   searchable
                   class="w-full text-sm"
-                  placeholder="Subject / Category"
+                  placeholder="All subjects"
                   label="label"
                   :clear-search-on-blur="() => true"
                   @open="onMultiSelectOpen"
@@ -84,7 +84,7 @@
                   multiple
                   searchable
                   class="w-full text-sm"
-                  placeholder="City / Province"
+                  placeholder="All locations"
                   label="label"
                   :clear-search-on-blur="() => true"
                   @open="onMultiSelectOpen"

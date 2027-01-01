@@ -15,7 +15,7 @@
         <UInput
           v-model="searchQuery"
           icon="i-lucide-search"
-          placeholder="Tìm kiếm vị trí hoặc công ty đã ứng tuyển"
+          placeholder="Search applied jobs or schools"
           class="w-full"
           :ui="{
             base: 'h-10 rounded-xl text-[13px]',

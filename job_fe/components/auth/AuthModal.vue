@@ -268,7 +268,7 @@
                   <input
                     v-model="registerForm.state.taxCode"
                     type="text"
-                    placeholder="Tax ID / Registration Code"
+                    placeholder="Tax ID or registration code"
                     aria-label="Tax ID"
                     :disabled="loading"
                     @blur="onEmployerTaxCodeBlur"

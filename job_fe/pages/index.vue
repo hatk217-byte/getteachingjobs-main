@@ -42,7 +42,7 @@
                   <input
                     v-model="locationQuery"
                     type="text"
-                    placeholder="City / Province"
+                    placeholder="All locations"
                     autocomplete="off"
                     @focus="onLocationFocus"
                     @input="onLocationInput"

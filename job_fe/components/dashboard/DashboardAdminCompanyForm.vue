@@ -9,7 +9,7 @@
         <UInput
           v-model.trim="form.mst"
           class="w-full min-w-0 flex-1"
-          placeholder="Mã số thuế (nếu có)"
+          placeholder="Tax ID (optional)"
           :disabled="mstChecking"
           @input="onMstInput"
           @keydown.enter.prevent="validateMst"
@@ -106,7 +106,7 @@
       <UInput
         v-model.trim="form.taxAddress"
         class="w-full"
-        placeholder="Địa chỉ thuế"
+        placeholder="Registered address"
         
       />
     </label>

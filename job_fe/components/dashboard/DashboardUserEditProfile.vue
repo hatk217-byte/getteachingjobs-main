@@ -67,7 +67,7 @@
           <input
             v-model="userForm.fullName"
             type="text"
-            placeholder="Ứng viên"
+            placeholder="Candidate"
             data-candidate-field="name"
             required
             :disabled="updatingProfile"
@@ -139,7 +139,7 @@
           <USelect
             :model-value="userForm.location || undefined"
             :items="locationItemsWithoutAll"
-            placeholder="Chọn tỉnh thành"
+            placeholder="Select city"
             class="w-full"
             :disabled="updatingProfile"
             :ui="{
@@ -267,7 +267,7 @@
             <input
               v-model="passwordForm.currentPassword"
               :type="showCurrentPassword ? 'text' : 'password'"
-              placeholder="Mật khẩu"
+              placeholder="Password"
               data-candidate-password-input=""
               autocomplete="current-password"
               @input="passwordFormErrors.currentPassword = ''"
@@ -324,7 +324,7 @@
             <input
               v-model="passwordForm.newPassword"
               :type="showNewPassword ? 'text' : 'password'"
-              placeholder="Mật khẩu mới"
+              placeholder="New password"
               autocomplete="new-password"
             >
             <button
@@ -376,7 +376,7 @@
             <input
               v-model="passwordForm.confirmPassword"
               :type="showConfirmPassword ? 'text' : 'password'"
-              placeholder="Xác nhận mật khẩu"
+              placeholder="Confirm password"
               autocomplete="new-password"
             >
             <button

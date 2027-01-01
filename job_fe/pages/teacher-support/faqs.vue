@@ -24,7 +24,7 @@
               v-model="searchQuery"
               type="text"
               class="faq-search-input"
-              placeholder="Search questions (e.g. degree, TEFL, tourist visa, TRC, Filipino)..."
+              placeholder="Search FAQs (e.g. TEFL, visa, TRC)"
               aria-label="Search FAQs"
             />
             <button
