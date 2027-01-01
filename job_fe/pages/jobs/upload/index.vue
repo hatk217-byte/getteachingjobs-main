@@ -133,7 +133,7 @@
                     data-company-confirm
                     @click="confirmCreateSchool()"
                   >
-                    Next &rarr;
+                    Continue to Job Details &rarr;
                   </button>
                 </div>
               </div>
