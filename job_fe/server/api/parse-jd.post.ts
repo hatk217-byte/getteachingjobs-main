@@ -48,55 +48,68 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const parts = await readMultipartFormData(event)
-  const filePart = parts?.find((p) => p.name === 'file' && p.data)
-  if (!filePart || !filePart.data) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Please upload a PDF or DOCX file.',
-    })
-  }
-
-  const filename = (filePart.filename || '').toLowerCase()
-  const mimeType = filePart.type || ''
-  const maxBytes = 8 * 1024 * 1024 // 8MB
-  if (filePart.data.length > maxBytes) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'File size must be under 8 MB.',
-    })
-  }
-
+  const contentType = getHeader(event, 'content-type') || ''
   const geminiParts: Array<Record<string, any>> = [{ text: EXTRACTION_PROMPT }]
 
-  if (filename.endsWith('.pdf') || mimeType === 'application/pdf') {
-    geminiParts.push({
-      inlineData: {
-        mimeType: 'application/pdf',
-        data: filePart.data.toString('base64'),
-      },
-    })
-  } else if (
-    filename.endsWith('.docx') ||
-    mimeType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-  ) {
-    const result = await mammoth.extractRawText({ buffer: filePart.data })
-    const rawText = (result.value || '').trim()
-    if (!rawText) {
+  if (contentType.includes('application/json')) {
+    const body = (await readBody(event)) as { text?: string }
+    const rawText = (body?.text || '').trim()
+    if (!rawText || rawText.length < 20) {
       throw createError({
         statusCode: 400,
-        statusMessage: 'Could not read text from this DOCX file.',
+        statusMessage: 'Please paste a job description (at least 20 characters).',
       })
     }
-    geminiParts.push({ text: `JOB DESCRIPTION DOCUMENT:\n\n${rawText}` })
-  } else if (filename.endsWith('.txt') || mimeType.startsWith('text/')) {
-    const rawText = filePart.data.toString('utf-8').trim()
-    geminiParts.push({ text: `JOB DESCRIPTION DOCUMENT:\n\n${rawText}` })
+    geminiParts.push({ text: `JOB DESCRIPTION DOCUMENT:\n\n${rawText.slice(0, 30000)}` })
   } else {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Unsupported format. Please upload a .pdf or .docx file.',
-    })
+    const parts = await readMultipartFormData(event)
+    const filePart = parts?.find((p) => p.name === 'file' && p.data)
+    if (!filePart || !filePart.data) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Please upload a PDF or DOCX file.',
+      })
+    }
+
+    const filename = (filePart.filename || '').toLowerCase()
+    const mimeType = filePart.type || ''
+    const maxBytes = 8 * 1024 * 1024 // 8MB
+    if (filePart.data.length > maxBytes) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'File size must be under 8 MB.',
+      })
+    }
+
+    if (filename.endsWith('.pdf') || mimeType === 'application/pdf') {
+      geminiParts.push({
+        inlineData: {
+          mimeType: 'application/pdf',
+          data: filePart.data.toString('base64'),
+        },
+      })
+    } else if (
+      filename.endsWith('.docx') ||
+      mimeType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    ) {
+      const result = await mammoth.extractRawText({ buffer: filePart.data })
+      const rawText = (result.value || '').trim()
+      if (!rawText) {
+        throw createError({
+          statusCode: 400,
+          statusMessage: 'Could not read text from this DOCX file.',
+        })
+      }
+      geminiParts.push({ text: `JOB DESCRIPTION DOCUMENT:\n\n${rawText}` })
+    } else if (filename.endsWith('.txt') || mimeType.startsWith('text/')) {
+      const rawText = filePart.data.toString('utf-8').trim()
+      geminiParts.push({ text: `JOB DESCRIPTION DOCUMENT:\n\n${rawText}` })
+    } else {
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Unsupported format. Please upload a .pdf or .docx file.',
+      })
+    }
   }
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`

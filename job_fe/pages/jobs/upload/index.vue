@@ -354,25 +354,58 @@
 
           <!-- Step 2: Job Details -->
           <div v-show="wizardStep === 1">
-            <!-- Quick Import from JD (PDF / DOCX) -->
-            <div class="jd-import-bar">
-              <div class="jd-import-copy">
-                <strong class="jd-import-title">Have a Job Description file?</strong>
-                <span class="jd-import-desc">Upload a PDF or DOCX to auto-fill this form in seconds.</span>
-                <p v-if="jdImportStatus" class="jd-import-status" :class="{ 'is-error': jdImportError }">
-                  {{ jdImportStatus }}
-                </p>
+            <!-- Quick Import from JD (PDF / DOCX or Paste Text) -->
+            <div class="jd-import-wrap">
+              <div class="jd-import-bar">
+                <div class="jd-import-copy">
+                  <strong class="jd-import-title">Have a Job Description ready?</strong>
+                  <span class="jd-import-desc">Upload a PDF/DOCX or paste your JD text to auto-fill this form in seconds.</span>
+                  <p v-if="jdImportStatus" class="jd-import-status" :class="{ 'is-error': jdImportError }">
+                    {{ jdImportStatus }}
+                  </p>
+                </div>
+                <div class="jd-import-actions">
+                  <button
+                    type="button"
+                    class="jd-paste-toggle-btn"
+                    :disabled="isImportingJd"
+                    @click="showJdPasteBox = !showJdPasteBox"
+                  >
+                    {{ showJdPasteBox ? 'Close Paste' : 'Paste Text' }}
+                  </button>
+                  <label class="jd-import-btn" :class="{ 'is-loading': isImportingJd }">
+                    <input
+                      type="file"
+                      accept=".pdf,.docx,.txt"
+                      hidden
+                      :disabled="isImportingJd"
+                      @change="handleImportJd"
+                    />
+                    <span>{{ isImportingJd ? 'Extracting...' : 'Import PDF / DOCX' }}</span>
+                  </label>
+                </div>
               </div>
-              <label class="jd-import-btn" :class="{ 'is-loading': isImportingJd }">
-                <input
-                  type="file"
-                  accept=".pdf,.docx,.txt"
-                  hidden
+
+              <div v-if="showJdPasteBox" class="jd-paste-panel">
+                <textarea
+                  v-model="jdPasteText"
+                  rows="4"
+                  class="jd-paste-textarea"
+                  placeholder="Paste your Job Description here..."
                   :disabled="isImportingJd"
-                  @change="handleImportJd"
                 />
-                <span>{{ isImportingJd ? 'Extracting...' : 'Import JD (PDF / DOCX)' }}</span>
-              </label>
+                <div class="jd-paste-footer">
+                  <button
+                    type="button"
+                    class="jd-import-btn"
+                    :class="{ 'is-loading': isImportingJd }"
+                    :disabled="isImportingJd || !jdPasteText.trim()"
+                    @click="handleImportJdFromText"
+                  >
+                    {{ isImportingJd ? 'Extracting...' : 'Extract & Auto-Fill' }}
+                  </button>
+                </div>
+              </div>
             </div>
 
             <section class="employer-step-panel employer-step-detail-wrap">
@@ -1287,9 +1320,9 @@ useHead({
 })
 const wizardStep = ref(0)
 
-const step2BasicOpen = ref(true)
-const step2CandidateOpen = ref(true)
-const step2ContactOpen = ref(true)
+const step2BasicOpen = ref(false)
+const step2CandidateOpen = ref(false)
+const step2ContactOpen = ref(false)
 
 // Scroll lock for vue-select — chặn scroll nền, giữ gutter để không giật layout
 const vSelectOpenCount = ref(0)
@@ -1396,6 +1429,72 @@ const showAdditionalBasicFields = ref(false)
 const isImportingJd = ref(false)
 const jdImportStatus = ref('')
 const jdImportError = ref(false)
+const showJdPasteBox = ref(false)
+const jdPasteText = ref('')
+
+const applyExtractedJdData = (d: Record<string, any>, sourceLabel: string) => {
+  if (d.title) {
+    job.value.title = String(d.title)
+    jobErrors.value.title = ''
+  }
+  if (d.description) {
+    job.value.detailDescription = String(d.description)
+    jobErrors.value.detailDescription = ''
+  }
+  let hasOptional = false
+  if (d.workMode && ['On-site', 'Hybrid', 'Online'].includes(d.workMode)) {
+    jobWorkMode.value = d.workMode
+    hasOptional = true
+  }
+  if (typeof d.vacancies === 'number' && d.vacancies >= 1) {
+    jobVacancies.value = d.vacancies
+    hasOptional = true
+  }
+  if (d.startDate) {
+    jobStartDate.value = String(d.startDate)
+    hasOptional = true
+  }
+  if (d.contractLength) {
+    jobContractLength.value = String(d.contractLength)
+    hasOptional = true
+  }
+  if (d.workingSchedule) {
+    jobWorkingSchedule.value = String(d.workingSchedule)
+    hasOptional = true
+  }
+  if (hasOptional) {
+    showAdditionalBasicFields.value = true
+  }
+  if (d.currency && ['VND', 'USD'].includes(d.currency)) {
+    jobCurrency.value = d.currency
+  }
+  if (d.salaryRateType && ['Net', 'Gross'].includes(d.salaryRateType)) {
+    jobSalaryRateType.value = d.salaryRateType
+  }
+  if (d.isNegotiable) {
+    isNegotiable.value = true
+  } else if (typeof d.salaryMin === 'number' || typeof d.salaryMax === 'number') {
+    isNegotiable.value = false
+    if (typeof d.salaryMin === 'number') job.value.salaryMin = String(d.salaryMin)
+    if (typeof d.salaryMax === 'number') job.value.salaryMax = String(d.salaryMax)
+  }
+  if (d.address) {
+    job.value.address = String(d.address)
+  }
+  if (d.email) {
+    job.value.email = String(d.email)
+  }
+  if (d.phone) {
+    job.value.phone = String(d.phone)
+  }
+
+  // Auto-open all 3 sections after extraction so the employer can review
+  step2BasicOpen.value = true
+  step2CandidateOpen.value = true
+  step2ContactOpen.value = true
+  showJdPasteBox.value = false
+  jdImportStatus.value = `Imported ${sourceLabel}. Please review the pre-filled sections below.`
+}
 
 const handleImportJd = async (event: Event) => {
   const input = event.target as HTMLInputElement
@@ -1415,65 +1514,8 @@ const handleImportJd = async (event: Event) => {
       body: formData,
     })
 
-    const d = res?.data
-    if (!d) throw new Error('No data extracted')
-
-    if (d.title) {
-      job.value.title = String(d.title)
-      jobErrors.value.title = ''
-    }
-    if (d.description) {
-      job.value.detailDescription = String(d.description)
-      jobErrors.value.detailDescription = ''
-    }
-    let hasOptional = false
-    if (d.workMode && ['On-site', 'Hybrid', 'Online'].includes(d.workMode)) {
-      jobWorkMode.value = d.workMode
-      hasOptional = true
-    }
-    if (typeof d.vacancies === 'number' && d.vacancies >= 1) {
-      jobVacancies.value = d.vacancies
-      hasOptional = true
-    }
-    if (d.startDate) {
-      jobStartDate.value = String(d.startDate)
-      hasOptional = true
-    }
-    if (d.contractLength) {
-      jobContractLength.value = String(d.contractLength)
-      hasOptional = true
-    }
-    if (d.workingSchedule) {
-      jobWorkingSchedule.value = String(d.workingSchedule)
-      hasOptional = true
-    }
-    if (hasOptional) {
-      showAdditionalBasicFields.value = true
-    }
-    if (d.currency && ['VND', 'USD'].includes(d.currency)) {
-      jobCurrency.value = d.currency
-    }
-    if (d.salaryRateType && ['Net', 'Gross'].includes(d.salaryRateType)) {
-      jobSalaryRateType.value = d.salaryRateType
-    }
-    if (d.isNegotiable) {
-      isNegotiable.value = true
-    } else if (typeof d.salaryMin === 'number' || typeof d.salaryMax === 'number') {
-      isNegotiable.value = false
-      if (typeof d.salaryMin === 'number') job.value.salaryMin = String(d.salaryMin)
-      if (typeof d.salaryMax === 'number') job.value.salaryMax = String(d.salaryMax)
-    }
-    if (d.address) {
-      job.value.address = String(d.address)
-    }
-    if (d.email) {
-      job.value.email = String(d.email)
-    }
-    if (d.phone) {
-      job.value.phone = String(d.phone)
-    }
-
-    jdImportStatus.value = `Imported "${file.name}". Please review the pre-filled fields below.`
+    if (!res?.data) throw new Error('No data extracted')
+    applyExtractedJdData(res.data, `"${file.name}"`)
   } catch (err: any) {
     jdImportError.value = true
     jdImportStatus.value =
@@ -1481,6 +1523,32 @@ const handleImportJd = async (event: Event) => {
   } finally {
     isImportingJd.value = false
     if (input) input.value = ''
+  }
+}
+
+const handleImportJdFromText = async () => {
+  const text = jdPasteText.value.trim()
+  if (!text) return
+
+  isImportingJd.value = true
+  jdImportStatus.value = ''
+  jdImportError.value = false
+
+  try {
+    const res = await $fetch<{ success: boolean; data: Record<string, any> }>('/api/parse-jd', {
+      method: 'POST',
+      body: { text },
+    })
+
+    if (!res?.data) throw new Error('No data extracted')
+    applyExtractedJdData(res.data, 'from pasted text')
+    jdPasteText.value = ''
+  } catch (err: any) {
+    jdImportError.value = true
+    jdImportStatus.value =
+      err?.data?.statusMessage || err?.statusMessage || err?.message || 'Could not extract JD from text.'
+  } finally {
+    isImportingJd.value = false
   }
 }
 const jobCurrency = ref('VND')
@@ -3407,21 +3475,80 @@ function validateJobFields(): boolean {
   padding-left: 6px;
 }
 
+.jd-import-wrap {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  overflow: hidden;
+}
+
 .jd-import-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 14px 18px;
-  margin-bottom: 16px;
-  border-radius: 12px;
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
 
   @media (max-width: 640px) {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.jd-import-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.jd-paste-toggle-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #94a3b8;
+    color: #0f172a;
+  }
+}
+
+.jd-paste-panel {
+  padding: 0 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jd-paste-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 13px;
+  color: #0f172a;
+  line-height: 1.5;
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+}
+
+.jd-paste-footer {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .jd-import-copy {
