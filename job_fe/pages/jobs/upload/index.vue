@@ -1320,9 +1320,9 @@ useHead({
 })
 const wizardStep = ref(0)
 
-const step2BasicOpen = ref(false)
-const step2CandidateOpen = ref(false)
-const step2ContactOpen = ref(false)
+const step2BasicOpen = ref(true)
+const step2CandidateOpen = ref(true)
+const step2ContactOpen = ref(true)
 
 // Scroll lock for vue-select — chặn scroll nền, giữ gutter để không giật layout
 const vSelectOpenCount = ref(0)
