@@ -219,7 +219,7 @@
             <div v-if="effectiveShowApplyActions && !preview" class="job-vldl-bottom-cta">
               <div class="bottom-cta-text">
                 <strong>Interested in this teaching position?</strong>
-                <span>Submit your application now to connect directly with the school's hiring team.</span>
+                <span>Submit your application now to connect directly with the employer's hiring team.</span>
               </div>
               <button
                 v-if="!hasApplied"
