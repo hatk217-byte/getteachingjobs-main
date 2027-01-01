@@ -565,7 +565,7 @@
                         </span>
                       </button>
 
-                      <div v-show="showAdditionalBasicFields" class="mt-4 space-y-4">
+                      <div v-show="showAdditionalBasicFields" class="optional-fields-panel">
                         <!-- ESL Specific Overview Fields: Work Mode, Vacancies, Start Date -->
                         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                       <!-- Work Mode -->
@@ -3315,6 +3315,13 @@ function validateJobFields(): boolean {
     background: #eff6ff;
     color: #1d4ed8;
   }
+}
+
+.optional-fields-panel {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .salary-comp-box {
