@@ -325,131 +325,31 @@
         </aside>
       </div>
 
-      <!-- SECTION 1 (VLDL style): Other jobs at this school/center -->
-      <section v-if="companyOtherJobs && companyOtherJobs.length" class="job-vldl-other-jobs-section">
-        <div class="job-vldl-card job-vldl-other-jobs-card">
-          <div class="other-jobs-header">
-            <h3 class="other-jobs-title">Other Teaching Jobs at {{ job.companyName }}</h3>
-            <NuxtLink
-              v-if="job.companyId"
-              :to="`/companies/${job.companyId}`"
-              class="view-all-link"
-            >
-              <span>View All</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </NuxtLink>
-          </div>
-
-          <div class="other-jobs-list">
-            <NuxtLink
-              v-for="oj in companyOtherJobs.slice(0, 2)"
-              :key="oj.id"
-              :to="`/jobs/${oj.id}`"
-              class="other-job-item"
-            >
-              <div class="other-job-left">
-                <div class="other-job-logo" :class="{ 'has-image': !!(oj.imageLogo || job.companyLogo) }">
-                  <img
-                    v-if="oj.imageLogo || job.companyLogo"
-                    :src="oj.imageLogo || job.companyLogo"
-                    :alt="oj.title"
-                    loading="lazy"
-                  />
-                  <span v-else>{{ companyLogoLetters }}</span>
-                </div>
-                <div class="other-job-info">
-                  <h4 class="other-job-title">{{ oj.title }}</h4>
-                  <div class="other-job-meta">
-                    <span v-if="getOtherJobLocation(oj)">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
-                      {{ getOtherJobLocation(oj) }}
-                    </span>
-                    <span class="meta-dot">·</span>
-                    <span>{{ getOtherJobType(oj) }}</span>
-                    <span class="meta-dot">·</span>
-                    <span class="other-job-salary">{{ getOtherJobSalary(oj) }}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="other-job-right">
-                <span class="other-job-date">{{ formatOtherJobDate(oj.postedDate) }}</span>
-                <svg class="other-job-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </div>
-            </NuxtLink>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2 (VLDL style): Similar Teaching Jobs -->
-      <section v-if="showSimilarJobs && similarJobs.length" class="job-vldl-similar-section">
-        <div class="similar-header-row">
-          <div class="similar-header-left">
-            <h2 class="similar-section-title">Similar Teaching Jobs</h2>
-            <p class="similar-section-desc">
-              Explore more teaching opportunities tailored to your background and expertise.
-            </p>
-          </div>
-          <NuxtLink to="/jobs/search" class="view-all-link">
-            <span>View All</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+      <!-- Minimal Text List: More Teaching Opportunities -->
+      <section v-if="moreJobsMinimalList.length" class="minimal-more-jobs">
+        <div class="minimal-more-header">
+          <h2 class="minimal-more-title">More Teaching Opportunities</h2>
+          <NuxtLink to="/jobs/search" class="minimal-more-all">
+            <span>Browse all teaching jobs &rarr;</span>
           </NuxtLink>
         </div>
 
-        <div class="similar-cards-grid">
+        <div class="minimal-more-list">
           <NuxtLink
-            v-for="sj in similarJobs.slice(0, 3)"
-            :key="sj.id"
-            :to="`/jobs/${sj.id}`"
-            class="similar-job-card"
+            v-for="item in moreJobsMinimalList"
+            :key="item.id"
+            :to="`/jobs/${item.id}`"
+            class="minimal-job-row"
           >
-            <div class="similar-card-top">
-              <div class="similar-card-logo" :class="{ 'has-image': !!sj.companyLogo }">
-                <img
-                  v-if="sj.companyLogo"
-                  :src="sj.companyLogo"
-                  :alt="`${sj.companyName} logo`"
-                  loading="lazy"
-                />
-                <span v-else>{{ (sj.companyName || 'CT').slice(0, 2).toUpperCase() }}</span>
-              </div>
-
-              <div class="similar-card-head-content">
-                <h3 class="similar-card-title">{{ sj.title }}</h3>
-                <p class="similar-card-company">{{ sj.companyName }}</p>
-              </div>
-
-              <span class="similar-card-fire" title="Featured Job">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-red-500" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177 7.547 7.547 0 01-1.705-1.715.75.75 0 00-1.152-.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 011.925-3.546 3.75 3.75 0 013.255 3.718z" clip-rule="evenodd" />
-                </svg>
-              </span>
+            <div class="minimal-job-main">
+              <span class="minimal-job-title">{{ item.title }}</span>
+              <span class="minimal-job-sep">-</span>
+              <span class="minimal-job-company">{{ item.companyName }}</span>
             </div>
-
-            <div class="similar-card-bottom">
-              <div class="similar-card-meta">
-                <span v-if="getFullLocationTextFor(sj)" class="similar-card-loc">
-                  📍 {{ getFullLocationTextFor(sj).split(',')[0] }}
-                </span>
-                <span v-if="getFullLocationTextFor(sj) && sj.createdAt" class="meta-dot">·</span>
-                <span v-if="sj.createdAt" class="similar-card-time">
-                  {{ timeAgoFor(sj.createdAt) }}
-                </span>
-              </div>
-              <div class="similar-card-salary">
-                {{ formatSalaryRange(sj) }}
-              </div>
+            <div class="minimal-job-meta">
+              <span v-if="item.location" class="minimal-job-loc">{{ item.location }}</span>
+              <span v-if="item.salary" class="minimal-job-salary">{{ item.salary }}</span>
+              <span class="minimal-job-arrow" aria-hidden="true">&rarr;</span>
             </div>
           </NuxtLink>
         </div>
@@ -595,6 +495,41 @@ const companyIntroText = computed(() => {
   return `${props.job.companyName || 'Employer'} is a reputable educational institution recruiting via GetTeachingJobs.vn.`
 })
 
+const moreJobsMinimalList = computed(() => {
+  const seen = new Set<string | number>([props.job.id])
+  const result: Array<{ id: string | number; title: string; companyName: string; location: string; salary: string }> = []
+
+  for (const oj of (props.companyOtherJobs || []).slice(0, 2)) {
+    if (!oj?.id || seen.has(oj.id)) continue
+    seen.add(oj.id)
+    result.push({
+      id: oj.id,
+      title: oj.title || '',
+      companyName: props.job.companyName || '',
+      location: getOtherJobLocation(oj),
+      salary: getOtherJobSalary(oj),
+    })
+  }
+
+  if (props.showSimilarJobs) {
+    for (const sj of props.similarJobs || []) {
+      if (result.length >= 6) break
+      if (!sj?.id || seen.has(sj.id)) continue
+      seen.add(sj.id)
+      const loc = getFullLocationTextFor(sj)
+      result.push({
+        id: sj.id,
+        title: sj.title || '',
+        companyName: sj.companyName || '',
+        location: loc ? loc.split(',')[0] : '',
+        salary: formatSalaryRange(sj),
+      })
+    }
+  }
+
+  return result
+})
+
 const getOtherJobLocation = (oj: any) => {
   if (!oj.location) return ''
   const loc = String(oj.location).split(',')[0]?.trim()
@@ -710,6 +645,125 @@ const copyShareLink = async () => {
       color: #4ade80 !important;
     }
   }
+}
+
+.minimal-more-jobs {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.minimal-more-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.minimal-more-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f274a;
+  margin: 0;
+}
+
+.minimal-more-all {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.minimal-more-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.minimal-job-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-decoration: none;
+  transition: background 0.15s ease;
+
+  &:first-child {
+    border-top: 1px solid #e2e8f0;
+  }
+
+  &:hover {
+    background: rgba(37, 99, 235, 0.03);
+
+    .minimal-job-title {
+      color: #2563eb;
+    }
+
+    .minimal-job-arrow {
+      transform: translateX(3px);
+      color: #2563eb;
+    }
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+.minimal-job-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.minimal-job-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0f172a;
+  transition: color 0.15s ease;
+}
+
+.minimal-job-sep {
+  color: #cbd5e1;
+}
+
+.minimal-job-company {
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.minimal-job-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.minimal-job-loc {
+  color: #64748b;
+}
+
+.minimal-job-salary {
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.minimal-job-arrow {
+  color: #94a3b8;
+  transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .sidebar-company-title-link {
