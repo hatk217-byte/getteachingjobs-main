@@ -538,11 +538,11 @@
       "lastName": "Last Name",
       "phone": "Phone Number (with country code)",
       "email": "Email Address",
-      "fullNamePlaceholder": "e.g. John Smith",
+      "fullNamePlaceholder": "e.g. John Doe",
       "firstNamePlaceholder": "John",
       "lastNamePlaceholder": "Smith",
-      "phonePlaceholder": "+84 ...",
-      "emailPlaceholder": "john.smith{'@'}email.com",
+      "phonePlaceholder": "e.g. +84 912 345 678",
+      "emailPlaceholder": "e.g. teacher@example.com",
       "required": "Required",
       "cvUpload": "Resume / CV",
       "cvUploadDescription": "Upload your updated Resume / CV (PDF, DOCX up to 5MB)",
@@ -550,7 +550,7 @@
       "or": "or",
       "cvUploadButton": "Choose Resume File",
       "coverLetter": "Cover Letter / Introduction",
-      "coverLetterPlaceholder": "Briefly introduce your background and availability",
+      "coverLetterPlaceholder": "e.g. 3 years ESL experience, available next month",
       "coverLetterUpload": "Upload Cover Letter (Optional)",
       "coverLetterUploadLimit": "Max file size: 5MB",
       "termsAgreement": "By submitting, you agree to our",
@@ -619,7 +619,7 @@
     "action": {
       "inputMST": "School / Institution Tax Code",
       "placeHolderMST": "Enter Tax Code",
-      "placeHolderInputName": "Enter school or center name"
+      "placeHolderInputName": "e.g. Apollo English"
     },
     "form": {
       "stepCompany": "School / Institution",
@@ -644,8 +644,8 @@
       "backToList": "Back to List",
       "createBtn": "Create School Profile",
       "placeholderInsight": "School Mission & Vision",
-      "placeholderName": "Enter school or center name",
-      "placeholderAddress": "Enter campus or office address",
+      "placeholderName": "e.g. Apollo English",
+      "placeholderAddress": "e.g. District 1, Ho Chi Minh City",
       "placeholderFounded": "VD: 2008",
       "placeholderCompanySize": "Select school size",
       "placeholderEmail": "Enter your email",

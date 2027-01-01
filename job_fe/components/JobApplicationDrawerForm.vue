@@ -66,7 +66,7 @@
         <input
           v-model="form.fullName"
           type="text"
-          placeholder="Enter your full name"
+          placeholder="e.g. John Doe"
           :disabled="isFullNameDisabled"
           @input="onFullNameInput"
           @blur="validateFieldOnBlur('fullName')"
@@ -87,7 +87,7 @@
         <input
           v-model="form.email"
           type="email"
-          placeholder="Enter your email address"
+          placeholder="e.g. teacher@example.com"
           :disabled="isEmailDisabled"
           @blur="validateFieldOnBlur('email')"
           @input="clearFieldError('email')"
@@ -112,7 +112,7 @@
         <input
           v-model="form.phone"
           type="tel"
-          placeholder="Phone number (e.g. +84...)"
+          placeholder="e.g. +84 912 345 678"
           :disabled="isPhoneDisabled"
           @blur="validateFieldOnBlur('phone')"
           @input="clearFieldError('phone')"
@@ -187,7 +187,7 @@
           searchable
           taggable
           class="apply-vselect"
-          placeholder="Select city in Vietnam"
+          placeholder="e.g. Ho Chi Minh City"
         />
         <v-select
           v-else
@@ -196,7 +196,7 @@
           searchable
           taggable
           class="apply-vselect"
-          placeholder="Select your country"
+          placeholder="e.g. United Kingdom"
         />
       </div>
     </div>
@@ -209,7 +209,7 @@
           v-model="form.coverLetter"
           rows="3"
           maxlength="1000"
-          placeholder="Briefly introduce your background and availability"
+          placeholder="e.g. 3 years ESL experience, available next month"
         />
         <div class="apply-textarea-counter">{{ coverLetterCount }} / 1000</div>
       </div>

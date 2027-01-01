@@ -242,7 +242,7 @@
                           id="new-school-mst"
                           v-model.trim="companyAdd.mst"
                           variant="outline"
-                          placeholder="Tax ID (optional)"
+                          placeholder="e.g. 0312345678"
                           :ui="{ root: 'w-full', base: 'h-11 rounded-xl w-full text-[15px]' }"
                         />
                       </div>
@@ -306,7 +306,7 @@
                         v-model="schoolSearchQuery"
                         type="text"
                         class="school-search-native-input"
-                        placeholder="Enter school or center name"
+                        placeholder="e.g. Apollo English"
                         autocomplete="off"
                         @input="onSearchSchoolInput"
                         @focus="onSearchInputFocus"

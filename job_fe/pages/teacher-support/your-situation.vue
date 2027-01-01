@@ -69,7 +69,7 @@
                       taggable
                       searchable
                       class="ts-vselect"
-                      placeholder="Select city in Vietnam (optional)"
+                      placeholder="e.g. Hanoi, HCMC"
                       :disabled="submitting"
                     />
                   </div>
@@ -101,7 +101,7 @@
                     id="ts-fullname"
                     v-model="form.fullName"
                     type="text"
-                    placeholder="e.g. John Michael Doe"
+                    placeholder="e.g. John Doe"
                     autocomplete="name"
                     :disabled="submitting"
                   />
@@ -119,7 +119,7 @@
                     taggable
                     searchable
                     class="ts-vselect"
-                    placeholder="Select your nationality"
+                    placeholder="e.g. Philippines, UK, USA"
                     :disabled="submitting"
                   />
                 </div>
@@ -211,7 +211,7 @@
                     id="ts-email"
                     v-model="form.email"
                     type="email"
-                    placeholder="john@example.com"
+                    placeholder="e.g. teacher@example.com"
                     autocomplete="email"
                     :disabled="submitting"
                   />

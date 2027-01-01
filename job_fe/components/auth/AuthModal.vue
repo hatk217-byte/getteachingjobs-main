@@ -54,7 +54,7 @@
                 <input
                   v-model="loginForm.state.email"
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder="e.g. name@example.com"
                   aria-label="Enter email"
                   :disabled="loading"
                   autocomplete="email"
@@ -241,7 +241,7 @@
                   <input
                     v-model="registerForm.state.fullName"
                     type="text"
-                    placeholder="Full Name"
+                    placeholder="e.g. John Doe"
                     aria-label="Full Name"
                     :disabled="loading"
                     autocomplete="name"
@@ -268,7 +268,7 @@
                   <input
                     v-model="registerForm.state.taxCode"
                     type="text"
-                    placeholder="Tax ID or registration code"
+                    placeholder="e.g. 0312345678"
                     aria-label="Tax ID"
                     :disabled="loading"
                     @blur="onEmployerTaxCodeBlur"
@@ -294,7 +294,7 @@
                   <input
                     v-model="registerForm.state.email"
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder="e.g. name@example.com"
                     aria-label="Enter email"
                     :disabled="loading"
                     autocomplete="email"
@@ -332,7 +332,7 @@
                   <input
                     v-model="registerForm.state.phoneNumber"
                     type="tel"
-                    placeholder="Phone number"
+                    placeholder="e.g. +84 912 345 678"
                     aria-label="Phone number"
                     :disabled="loading"
                     autocomplete="tel"
