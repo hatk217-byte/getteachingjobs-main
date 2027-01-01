@@ -94,9 +94,9 @@
             <section class="employer-step-panel">
               <!-- Case 1: Existing School Profile Selected -->
               <div v-if="selectedSchool" class="school-selected-card">
-                <div class="school-profile-banner">
-                  <div class="school-profile-info">
-                    <div class="school-profile-avatar">
+                <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-slate-200/90">
+                  <div class="flex items-start gap-3.5 min-w-0">
+                    <div class="school-profile-avatar !w-12 !h-12 !rounded-xl shrink-0">
                       <img
                         v-if="selectedSchool.logo && !selectedSchoolLogoError"
                         :src="normalizeCompanyLogo(selectedSchool.logo) ?? undefined"
@@ -106,39 +106,28 @@
                       />
                       <span v-else>{{ getSchoolInitials(selectedSchool.name) }}</span>
                     </div>
-                    <div class="school-profile-meta">
-                      <div class="school-profile-badge">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                          <path d="M22 4 12 14.01l-3-3"/>
-                        </svg>
-                        <span>Verified School Profile</span>
+                    <div class="min-w-0">
+                      <div class="flex items-center flex-wrap gap-2 mb-1">
+                        <h3 class="text-[15px] font-semibold text-slate-900 leading-snug m-0">
+                          {{ selectedSchool.name }}
+                        </h3>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full">
+                          Verified
+                        </span>
                       </div>
-                      <h3 class="school-profile-name">{{ selectedSchool.name }}</h3>
-                      <p v-if="selectedSchool.address || selectedSchool.taxAddress" class="school-profile-address">
-                        📍 {{ cleanHtml(selectedSchool.address || selectedSchool.taxAddress) }}
+                      <p v-if="selectedSchool.address || selectedSchool.taxAddress" class="text-[13px] text-slate-500 leading-relaxed m-0">
+                        {{ cleanHtml(selectedSchool.address || selectedSchool.taxAddress) }}
                       </p>
                     </div>
                   </div>
 
-                  <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <button type="button" class="school-change-btn" @click="resetSchoolSelection()">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
-                        <path d="M21 3v5h-5"/>
-                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
-                        <path d="M3 21v-5h5"/>
-                      </svg>
-                      <span>Select another school</span>
-                    </button>
-                    <span v-if="selectedSchool.website" class="text-xs text-slate-400">
-                      🔗 {{ selectedSchool.website }}
-                    </span>
-                  </div>
-
-                  <div class="school-profile-notice">
-                    ℹ️ You are posting a job on behalf of <strong>{{ selectedSchool.name }}</strong>. Your job posting and candidate applications will be managed in your recruiter dashboard. Official school brand information is verified and protected.
-                  </div>
+                  <button
+                    type="button"
+                    class="shrink-0 text-xs font-semibold text-slate-600 hover:text-blue-600 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-blue-200 hover:bg-blue-50/50 transition-colors cursor-pointer"
+                    @click="resetSchoolSelection()"
+                  >
+                    Change
+                  </button>
                 </div>
 
                 <div class="employer-actions mt-5">
