@@ -1,30 +1,20 @@
 <template>
   <form class="apply-modal-form" @submit.prevent="submit">
-    <!-- 1. CV CỦA BẠN (Top Box matching VLDL) -->
-    <section class="apply-vldl-cv-box">
-      <h3 class="apply-vldl-cv-title">Your Resume / CV <span class="is-required">*</span></h3>
-
-      <!-- When CV is chosen/uploaded -->
-      <div v-if="hasCvFile" class="apply-vldl-cv-selected">
-        <div class="apply-vldl-cv-file-info">
-          <span class="apply-vldl-cv-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-            </svg>
-          </span>
-          <div class="apply-vldl-cv-name-wrap">
+    <!-- 1. CV CỦA BẠN (Compact single-row card) -->
+    <section class="apply-vldl-cv-box is-compact-cv">
+      <div class="compact-cv-row">
+        <div class="compact-cv-left">
+          <h3 class="apply-vldl-cv-title !m-0">Resume / CV <span class="is-required">*</span></h3>
+          <p v-if="!hasCvFile" class="apply-vldl-cv-hint !m-0">
+            PDF, DOC, DOCX, max 3 MB
+          </p>
+          <div v-else class="compact-cv-file">
             <strong class="apply-vldl-cv-name">{{ cvFileName }}</strong>
-            <span class="apply-vldl-cv-status">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              {{ form.cvFile ? 'File Selected' : 'Uploaded' }}
-            </span>
+            <span class="apply-vldl-cv-status">✓ {{ form.cvFile ? 'Selected' : 'Uploaded' }}</span>
           </div>
         </div>
 
-        <label class="apply-vldl-change-cv-btn">
+        <label :class="hasCvFile ? 'apply-vldl-change-cv-btn' : 'apply-vldl-upload-btn'" class="compact-cv-btn">
           <input
             ref="cvInput"
             type="file"
@@ -32,75 +22,55 @@
             hidden
             @change="onCvSelected"
           />
-          <span>Change Resume</span>
+          <span>{{ hasCvFile ? 'Change' : 'Upload CV' }}</span>
         </label>
       </div>
 
-      <!-- When no CV chosen yet -->
-      <div v-else class="apply-vldl-cv-empty">
-        <label class="apply-vldl-upload-btn">
-          <input
-            ref="cvInput"
-            type="file"
-            accept=".doc,.docx,.pdf"
-            hidden
-            @change="onCvSelected"
-          />
-          <span>Upload Resume</span>
-        </label>
-        <p class="apply-vldl-cv-hint">
-          PDF, DOC, DOCX, max 3 MB
-        </p>
-      </div>
-
-      <p v-if="cvError" class="apply-modal-field-error" role="alert">{{ cvError }}</p>
+      <p v-if="cvError" class="apply-modal-field-error !mt-1.5" role="alert">{{ cvError }}</p>
     </section>
 
-    <!-- 2. HỌ VÀ TÊN -->
-    <label
-      class="apply-modal-field"
-      :class="{ 'has-error': fieldErrors.fullName }"
-    >
-      <span class="field-label">Full Name <span class="is-required">*</span></span>
-      <div class="field-input-wrap">
-        <input
-          v-model="form.fullName"
-          type="text"
-          placeholder="e.g. John Doe"
-          :disabled="isFullNameDisabled"
-          @input="onFullNameInput"
-          @blur="validateFieldOnBlur('fullName')"
-        />
-      </div>
-      <p v-if="fieldErrors.fullName" class="apply-modal-field-error" role="alert">
-        {{ fieldErrors.fullName }}
-      </p>
-    </label>
+    <!-- 2 & 3. FULL NAME + EMAIL (2-column compact row) -->
+    <div class="apply-two-col-row">
+      <label
+        class="apply-modal-field"
+        :class="{ 'has-error': fieldErrors.fullName }"
+      >
+        <span class="field-label">Full Name <span class="is-required">*</span></span>
+        <div class="field-input-wrap">
+          <input
+            v-model="form.fullName"
+            type="text"
+            placeholder="e.g. John Doe"
+            :disabled="isFullNameDisabled"
+            @input="onFullNameInput"
+            @blur="validateFieldOnBlur('fullName')"
+          />
+        </div>
+        <p v-if="fieldErrors.fullName" class="apply-modal-field-error" role="alert">
+          {{ fieldErrors.fullName }}
+        </p>
+      </label>
 
-    <!-- 3. EMAIL LIÊN HỆ -->
-    <label
-      class="apply-modal-field"
-      :class="{ 'has-error': fieldErrors.email }"
-    >
-      <span class="field-label">Contact Email <span class="is-required">*</span></span>
-      <div class="field-input-wrap has-trailing-icon">
-        <input
-          v-model="form.email"
-          type="email"
-          placeholder="e.g. teacher@example.com"
-          :disabled="isEmailDisabled"
-          @blur="validateFieldOnBlur('email')"
-          @input="clearFieldError('email')"
-        />
-        <svg class="field-trailing-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <rect width="20" height="16" x="2" y="4" rx="2" />
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        </svg>
-      </div>
-      <p v-if="fieldErrors.email" class="apply-modal-field-error" role="alert">
-        {{ fieldErrors.email }}
-      </p>
-    </label>
+      <label
+        class="apply-modal-field"
+        :class="{ 'has-error': fieldErrors.email }"
+      >
+        <span class="field-label">Email <span class="is-required">*</span></span>
+        <div class="field-input-wrap">
+          <input
+            v-model="form.email"
+            type="email"
+            placeholder="e.g. teacher@example.com"
+            :disabled="isEmailDisabled"
+            @blur="validateFieldOnBlur('email')"
+            @input="clearFieldError('email')"
+          />
+        </div>
+        <p v-if="fieldErrors.email" class="apply-modal-field-error" role="alert">
+          {{ fieldErrors.email }}
+        </p>
+      </label>
+    </div>
 
     <!-- 4. SỐ ĐIỆN THOẠI -->
     <label
@@ -108,7 +78,7 @@
       :class="{ 'has-error': fieldErrors.phone }"
     >
       <span class="field-label">Phone Number <span class="is-required">*</span></span>
-      <div class="field-input-wrap has-trailing-icon">
+      <div class="field-input-wrap">
         <input
           v-model="form.phone"
           type="tel"
@@ -117,9 +87,6 @@
           @blur="validateFieldOnBlur('phone')"
           @input="clearFieldError('phone')"
         />
-        <svg class="field-trailing-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-        </svg>
       </div>
       <p v-if="fieldErrors.phone" class="apply-modal-field-error" role="alert">
         {{ fieldErrors.phone }}
@@ -207,7 +174,7 @@
       <div class="field-textarea-wrap">
         <textarea
           v-model="form.coverLetter"
-          rows="3"
+          rows="2"
           maxlength="1000"
           placeholder="e.g. 3 years ESL experience, available next month"
         />
@@ -533,6 +500,67 @@ function submit() {
 </script>
 
 <style scoped lang="scss">
+.apply-modal-form {
+  gap: 12px !important;
+}
+
+.is-compact-cv {
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+}
+
+.compact-cv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.compact-cv-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.compact-cv-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+
+  .apply-vldl-cv-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .apply-vldl-cv-status {
+    color: #16a34a;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+}
+
+.compact-cv-btn {
+  padding: 7px 14px !important;
+  font-size: 12.5px !important;
+  border-radius: 8px !important;
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+.apply-two-col-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
 .apply-chat-apps-row {
   display: flex;
   flex-wrap: wrap;
