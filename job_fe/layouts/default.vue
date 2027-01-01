@@ -1,10 +1,12 @@
 <template>
   <div>
+    <ServiceAnnouncementBar />
     <AppHeader />
     <div>
       <slot />
     </div>
     <AppFooter />
+    <ServiceSlideInPromo />
     <!-- <app-tab-bar /> -->
   </div>
 </template>

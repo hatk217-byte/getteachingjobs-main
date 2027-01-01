@@ -319,6 +319,20 @@
               <li>Carefully verify school credentials, campus address, and contract terms prior to signing.</li>
             </ul>
           </section>
+
+          <!-- Sidebar Card 4: Sticky Teacher Support Promo -->
+          <section class="job-vldl-card job-vldl-support-sticky">
+            <span class="support-sticky-pill">TEACHER SUPPORT</span>
+            <h4 class="support-sticky-title">Need help getting legally ready for this job?</h4>
+            <ul class="support-sticky-list">
+              <li>3-month Work Visa (DN1) &amp; E-visa</li>
+              <li>Apostille &amp; Consular Legalization</li>
+              <li>Work Permit &amp; TRC (1-2 years)</li>
+            </ul>
+            <NuxtLink to="/teacher-support#assessment-form" class="support-sticky-btn">
+              <span>Request Free Consultation &rarr;</span>
+            </NuxtLink>
+          </section>
         </aside>
       </div>
 
@@ -612,3 +626,79 @@ const copyShareLink = async () => {
   }
 }
 </script>
+
+<style scoped lang="scss">
+.job-vldl-support-sticky {
+  position: sticky;
+  top: 88px;
+  background: linear-gradient(155deg, #eff6ff 0%, #ffffff 65%, #f0f9ff 100%);
+  border: 1px solid #bfdbfe !important;
+  box-shadow: 0 8px 22px -8px rgba(37, 99, 235, 0.16);
+}
+
+.support-sticky-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.support-sticky-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f274a;
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+
+.support-sticky-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    line-height: 1.45;
+
+    &::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-weight: 800;
+    }
+  }
+}
+
+.support-sticky-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+  }
+}
+</style>

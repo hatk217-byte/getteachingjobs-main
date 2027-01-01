@@ -443,9 +443,8 @@
 
         <div class="job-frame">
           <div class="job-list job-list-latest">
+            <template v-for="(job, index) in latestJobs" :key="job.id">
             <article
-              v-for="(job, index) in latestJobs"
-              :key="job.id"
               class="job-row job-row-latest"
               data-animate
               :style="{ '--delay': `${getJobRowDelay(index)}s` }"
@@ -523,6 +522,8 @@
                 </div>
               </div>
             </article>
+            <ServiceInFeedBanner v-if="index === 2" />
+            </template>
           </div>
         </div>
 

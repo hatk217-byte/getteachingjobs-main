@@ -236,9 +236,8 @@
               </p>
 
               <div class="job-list-urgent">
+                <template v-for="(job, index) in paginatedJobs" :key="job.id">
                 <article
-                  v-for="job in paginatedJobs"
-                  :key="job.id"
                   class="job-row-urgent is-visible"
                   role="link"
                   tabindex="0"
@@ -319,6 +318,8 @@
                     </NuxtLink>
                   </div>
                 </article>
+                <ServiceInFeedBanner v-if="index === 2" />
+                </template>
               </div>
 
               <!-- Pagination -->
