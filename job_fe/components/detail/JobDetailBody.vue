@@ -152,19 +152,27 @@
           <section class="job-vldl-card job-vldl-overview-card">
             <h2 class="job-vldl-card-title">Job Overview</h2>
 
-            <div class="job-vldl-table">
+            <div class="overview-compact-grid">
               <div
-                v-for="item in overviewFields"
+                v-for="item in compactOverviewFields"
                 :key="item.label"
-                class="job-vldl-table-row"
+                class="overview-grid-item"
               >
-                <div class="job-vldl-table-label">{{ item.label }}</div>
-                <div
-                  v-if="item.isHtml"
-                  class="job-vldl-table-value rich-text-output"
-                  v-html="item.value"
-                />
-                <div v-else class="job-vldl-table-value">{{ item.value }}</div>
+                <span class="overview-grid-label">{{ item.label }}</span>
+                <span class="overview-grid-value" :class="{ 'is-highlight': item.highlight }">
+                  {{ item.value }}
+                </span>
+              </div>
+            </div>
+
+            <div v-if="wideOverviewFields.length" class="overview-wide-list">
+              <div
+                v-for="item in wideOverviewFields"
+                :key="item.label"
+                class="overview-wide-item"
+              >
+                <span class="overview-grid-label">{{ item.label }}</span>
+                <span class="overview-grid-value">{{ item.value }}</span>
               </div>
             </div>
           </section>
@@ -539,22 +547,47 @@ const {
   timeAgoFor,
 } = useJobDetailView(jobRef)
 
-const overviewFields = computed(() => {
-  const hasAddr = hasRichTextContent(props.job.jobAddress || props.job.address)
-  return [
+const isEmptyOverviewVal = (val: unknown): boolean => {
+  if (val === null || val === undefined) return true
+  const s = String(val).trim()
+  return !s || s.toLowerCase() === 'n/a' || s === '-' || s === '—'
+}
+
+const combinedSalaryText = computed(() => {
+  const sal = String(salaryText.value || '').trim()
+  const freq = String(salaryTypeText.value || '').trim()
+  if (isEmptyOverviewVal(sal)) return ''
+  if (
+    !isEmptyOverviewVal(freq) &&
+    !sal.toLowerCase().includes('negotiable') &&
+    !sal.toLowerCase().includes(freq.toLowerCase())
+  ) {
+    return `${sal} (${freq})`
+  }
+  return sal
+})
+
+const compactOverviewFields = computed(() => {
+  const items = [
+    { label: 'Salary', value: combinedSalaryText.value, highlight: true },
+    { label: 'Location', value: fullLocationText.value || 'All Vietnam' },
+    { label: 'Subject', value: categoryText.value },
+    { label: 'Employment Type', value: employmentTypeText.value },
+    { label: 'Experience', value: experienceText.value },
+    { label: 'Grade / Level', value: gradeText.value },
+    { label: 'Gender Preference', value: genderText.value },
     { label: 'Date Posted', value: postedText.value },
     { label: 'Application Deadline', value: deadlineText.value },
-    { label: 'Subject / Category', value: categoryText.value },
-    { label: 'Employment Type', value: employmentTypeText.value },
-    { label: 'Grade / Level', value: gradeText.value },
+  ]
+  return items.filter((item) => !isEmptyOverviewVal(item.value))
+})
+
+const wideOverviewFields = computed(() => {
+  const items = [
     { label: 'Required Degree', value: qualificationText.value },
-    { label: 'Salary', value: salaryText.value },
-    { label: 'Salary Frequency', value: salaryTypeText.value },
-    { label: 'Experience Required', value: experienceText.value },
-    { label: 'Gender Preference', value: genderText.value },
-    { label: 'Location', value: fullLocationText.value || 'All Vietnam' },
     { label: 'Benefits', value: benefitsPreview.value },
   ]
+  return items.filter((item) => !isEmptyOverviewVal(item.value))
 })
 
 const companyIntroText = computed(() => {
@@ -617,6 +650,64 @@ const copyShareLink = async () => {
 </script>
 
 <style scoped lang="scss">
+.overview-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.overview-grid-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.overview-grid-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.overview-grid-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f274a;
+  line-height: 1.45;
+
+  &.is-highlight {
+    color: #1d4ed8;
+    font-weight: 700;
+  }
+}
+
+.overview-wide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.overview-wide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
 .job-vldl-support-sticky {
   position: sticky;
   top: 112px;
