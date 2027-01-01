@@ -680,17 +680,17 @@
                     </div>
 
                     <!-- Salary & Compensation Component -->
-                    <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-                      <div class="flex items-center justify-between flex-wrap gap-2">
-                        <label class="employer-input-label !mb-0 font-semibold text-slate-800">
-                          Salary & Compensation
-                        </label>
+                    <div class="mt-4 p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-4">
+                      <div class="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-slate-200/70">
+                        <span class="text-sm font-semibold text-slate-800">
+                          Salary &amp; Compensation
+                        </span>
                         <!-- Negotiable Checkbox -->
-                        <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 select-none">
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-600 select-none hover:text-slate-900">
                           <input
                             v-model="isNegotiable"
                             type="checkbox"
-                            class="w-4 h-4 rounded text-primary-600 focus:ring-primary-500 border-slate-300"
+                            class="w-4 h-4 rounded accent-blue-600 border-slate-300 cursor-pointer"
                             @change="onNegotiableChange"
                           />
                           <span>{{ $t('job.uploadJob.isNegotiableLabel') }}</span>
@@ -1358,14 +1358,14 @@ const currencyItems = [
 ]
 
 const salaryRateTypeItems = [
-  { label: 'Net (Take-home / Sau thuế)', value: 'Net' },
-  { label: 'Gross (Before tax / Trước thuế)', value: 'Gross' },
+  { label: 'Net (Take-home)', value: 'Net' },
+  { label: 'Gross (Before tax)', value: 'Gross' },
 ]
 
 const workModeOptions = [
-  { label: 'On-site (Tại trường / Cơ sở)', value: 'On-site' },
-  { label: 'Hybrid (Kết hợp On-site & Online)', value: 'Hybrid' },
-  { label: 'Online / Remote (Dạy trực tuyến)', value: 'Online' },
+  { label: 'On-site', value: 'On-site' },
+  { label: 'Hybrid', value: 'Hybrid' },
+  { label: 'Online / Remote', value: 'Online' },
 ]
 
 const nationalityPreferenceOptions = [

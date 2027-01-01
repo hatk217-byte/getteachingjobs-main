@@ -458,7 +458,7 @@
       "currencyLabel": "Currency",
       "salaryPeriodLabel": "Salary Frequency",
       "salaryRateTypeLabel": "Pay Basis (Gross / Net)",
-      "isNegotiableLabel": "Negotiable / Competitive Salary (Thương lượng theo năng lực)",
+      "isNegotiableLabel": "Negotiable",
       "currentSalaryLabel": "Salary Frequency",
       "minSalaryLabel": "Minimum Salary",
       "maxSalaryLabel": "Maximum Salary",
