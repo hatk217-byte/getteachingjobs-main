@@ -553,11 +553,6 @@ const overviewFields = computed(() => {
     { label: 'Experience Required', value: experienceText.value },
     { label: 'Gender Preference', value: genderText.value },
     { label: 'Location', value: fullLocationText.value || 'All Vietnam' },
-    {
-      label: 'Campus Address',
-      value: hasAddr ? (props.job.jobAddress || props.job.address) : 'Discussed during interview',
-      isHtml: hasAddr,
-    },
     { label: 'Benefits', value: benefitsPreview.value },
   ]
 })
