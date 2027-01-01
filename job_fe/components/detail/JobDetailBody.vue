@@ -272,7 +272,7 @@
                 <NuxtLink
                   v-if="job.companyId"
                   :to="`/companies/${job.companyId}`"
-                  class="sidebar-company-title hover:text-blue-600 transition-colors"
+                  class="sidebar-company-title sidebar-company-title-link"
                 >
                   {{ job.companyName }}
                 </NuxtLink>
@@ -637,6 +637,19 @@ const copyShareLink = async () => {
 </script>
 
 <style scoped lang="scss">
+.sidebar-company-title-link {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #2563eb !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 .overview-compact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
