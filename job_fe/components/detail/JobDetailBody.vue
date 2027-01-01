@@ -85,7 +85,7 @@
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                <span>Deadline: {{ deadlineText }}</span>
+                <span>Open until {{ deadlineText }}</span>
               </div>
 
               <div class="quick-meta-item">
@@ -564,7 +564,7 @@ const compactOverviewFields = computed(() => {
     { label: 'Grade / Level', value: gradeText.value },
     { label: 'Gender Preference', value: genderText.value },
     { label: 'Date Posted', value: postedText.value },
-    { label: 'Application Deadline', value: deadlineText.value },
+    { label: 'Open Until', value: deadlineText.value },
   ]
   return items.filter((item) => !isEmptyOverviewVal(item.value))
 })
