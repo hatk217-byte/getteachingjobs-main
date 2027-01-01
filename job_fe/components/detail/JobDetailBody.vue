@@ -172,7 +172,12 @@
                 class="overview-wide-item"
               >
                 <span class="overview-grid-label">{{ item.label }}</span>
-                <span class="overview-grid-value">{{ item.value }}</span>
+                <div v-if="item.tags && item.tags.length" class="overview-tag-list">
+                  <span v-for="tag in item.tags" :key="tag" class="overview-tag">
+                    {{ tag }}
+                  </span>
+                </div>
+                <span v-else class="overview-grid-value">{{ item.value }}</span>
               </div>
             </div>
           </section>
@@ -556,23 +561,36 @@ const combinedSalaryText = computed(() => {
 
 const compactOverviewFields = computed(() => {
   const items = [
-    { label: 'Salary', value: combinedSalaryText.value, highlight: true },
-    { label: 'Location', value: fullLocationText.value || 'All Vietnam' },
     { label: 'Subject', value: categoryText.value },
     { label: 'Employment Type', value: employmentTypeText.value },
     { label: 'Experience', value: experienceText.value },
     { label: 'Grade / Level', value: gradeText.value },
     { label: 'Gender Preference', value: genderText.value },
     { label: 'Date Posted', value: postedText.value },
-    { label: 'Open Until', value: deadlineText.value },
   ]
   return items.filter((item) => !isEmptyOverviewVal(item.value))
 })
 
+const splitOverviewTags = (val: unknown): string[] => {
+  if (isEmptyOverviewVal(val)) return []
+  return String(val)
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+}
+
 const wideOverviewFields = computed(() => {
   const items = [
-    { label: 'Required Degree', value: qualificationText.value },
-    { label: 'Benefits', value: benefitsPreview.value },
+    {
+      label: 'Required Degree',
+      value: qualificationText.value,
+      tags: splitOverviewTags(qualificationText.value),
+    },
+    {
+      label: 'Benefits',
+      value: benefitsPreview.value,
+      tags: splitOverviewTags(benefitsPreview.value),
+    },
   ]
   return items.filter((item) => !isEmptyOverviewVal(item.value))
 })
@@ -678,14 +696,34 @@ const copyShareLink = async () => {
 
 .overview-grid-value {
   font-size: 14px;
-  font-weight: 600;
-  color: #0f274a;
-  line-height: 1.45;
+  font-weight: 400;
+  color: #1e293b;
+  line-height: 1.5;
 
   &.is-highlight {
     color: #1d4ed8;
-    font-weight: 700;
+    font-weight: 600;
   }
+}
+
+.overview-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.overview-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
 }
 
 .overview-wide-list {
