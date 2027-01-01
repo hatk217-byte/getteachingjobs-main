@@ -247,12 +247,23 @@
               </button>
             </div>
           </section>
-        </main>
 
-        <!-- RIGHT COLUMN: Sidebar -->
-        <aside class="job-vldl-col-sidebar">
-          <!-- Sidebar Card 1: About Employer -->
-          <section class="job-vldl-card job-vldl-sidebar-card">
+          <!-- Teacher Support Horizontal Callout -->
+          <section class="editorial-support-callout">
+            <div class="editorial-support-copy">
+              <span class="support-sticky-pill">TEACHER SUPPORT</span>
+              <h4 class="support-sticky-title !mb-1.5">Need help getting legally ready for this job?</h4>
+              <p class="editorial-support-sub">
+                3-month Work Visa (DN1) &amp; E-visa · Apostille &amp; Consular Legalization · Work Permit &amp; TRC
+              </p>
+            </div>
+            <NuxtLink to="/teacher-support#assessment-form" class="support-sticky-btn editorial-support-btn">
+              <span>Request Free Consultation &rarr;</span>
+            </NuxtLink>
+          </section>
+
+          <!-- About Employer (Minimal Editorial Block) -->
+          <section class="job-vldl-card job-vldl-sidebar-card editorial-about-block">
             <h3 class="sidebar-card-title">About the School</h3>
 
             <div class="sidebar-company-header">
@@ -291,8 +302,8 @@
             </p>
           </section>
 
-          <!-- Sidebar Card 2: Notice for Applicants -->
-          <section class="job-vldl-card job-vldl-notice-card">
+          <!-- Notice for Applicants -->
+          <section class="job-vldl-card job-vldl-notice-card editorial-notice-block">
             <div class="notice-card-header">
               <span class="notice-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -308,21 +319,7 @@
               <li>Carefully verify school credentials, campus address, and contract terms prior to signing.</li>
             </ul>
           </section>
-
-          <!-- Sidebar Card 4: Sticky Teacher Support Promo -->
-          <section class="job-vldl-card job-vldl-support-sticky">
-            <span class="support-sticky-pill">TEACHER SUPPORT</span>
-            <h4 class="support-sticky-title">Need help getting legally ready for this job?</h4>
-            <ul class="support-sticky-list">
-              <li>3-month Work Visa (DN1) &amp; E-visa</li>
-              <li>Apostille &amp; Consular Legalization</li>
-              <li>Work Permit &amp; TRC (1-2 years)</li>
-            </ul>
-            <NuxtLink to="/teacher-support#assessment-form" class="support-sticky-btn">
-              <span>Request Free Consultation &rarr;</span>
-            </NuxtLink>
-          </section>
-        </aside>
+        </main>
       </div>
 
       <!-- SECTION 1 (VLDL style): Other jobs at this school/center -->
@@ -650,6 +647,101 @@ const copyShareLink = async () => {
 </script>
 
 <style scoped lang="scss">
+/* Minimal Single-Column Centered Editorial Layout (Notion / Linear / Airbnb style) */
+.job-vldl-page {
+  background: #ffffff !important;
+  padding-top: 24px !important;
+  padding-bottom: 72px !important;
+}
+
+.job-vldl-container {
+  max-width: 820px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+}
+
+.job-vldl-hero-card {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 0 24px !important;
+  margin-bottom: 28px !important;
+}
+
+.job-vldl-grid {
+  display: block !important;
+}
+
+.job-vldl-col-main {
+  width: 100% !important;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.job-vldl-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.job-vldl-overview-card,
+.job-vldl-detail-card,
+.editorial-about-block {
+  padding-bottom: 28px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.editorial-notice-block {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 18px 20px !important;
+}
+
+.editorial-support-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f274a 0%, #1d4ed8 65%, #2563eb 100%);
+  box-shadow: 0 12px 28px -10px rgba(15, 39, 74, 0.35);
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.editorial-support-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.editorial-support-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.editorial-support-btn {
+  width: auto !important;
+  white-space: nowrap;
+  padding: 10px 18px !important;
+  flex-shrink: 0;
+
+  @media (max-width: 640px) {
+    width: 100% !important;
+  }
+}
+
 .sidebar-company-title-link {
   display: inline-block;
   text-decoration: none;
