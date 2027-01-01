@@ -100,6 +100,26 @@
         </div>
 
         <div class="job-vldl-hero-right">
+          <button
+            type="button"
+            class="job-vldl-share-icon-btn"
+            :class="{ 'is-copied': isCopied }"
+            :title="isCopied ? 'Link copied!' : 'Share this job'"
+            :aria-label="isCopied ? 'Link copied!' : 'Share this job'"
+            @click="copyShareLink"
+          >
+            <svg v-if="!isCopied" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </button>
+
           <template v-if="preview">
             <span class="job-vldl-preview-tag">Preview</span>
           </template>
@@ -276,33 +296,7 @@
             </NuxtLink>
           </section>
 
-          <!-- Sidebar Card 2: Share Job -->
-          <section class="job-vldl-card job-vldl-sidebar-card">
-            <h3 class="sidebar-card-title">Share This Job</h3>
-            <p class="sidebar-share-desc">
-              Know an educator looking for this opportunity? Share this posting with them.
-            </p>
-            <button
-              type="button"
-              class="sidebar-share-btn"
-              :class="{ 'is-copied': isCopied }"
-              @click="copyShareLink"
-            >
-              <svg v-if="!isCopied" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="18" cy="5" r="3" />
-                <circle cx="6" cy="12" r="3" />
-                <circle cx="18" cy="19" r="3" />
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-              </svg>
-              <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>{{ isCopied ? 'Link copied to clipboard!' : 'Click to copy & share link' }}</span>
-            </button>
-          </section>
-
-          <!-- Sidebar Card 3: Notice for Applicants -->
+          <!-- Sidebar Card 2: Notice for Applicants -->
           <section class="job-vldl-card job-vldl-notice-card">
             <div class="notice-card-header">
               <span class="notice-icon">
