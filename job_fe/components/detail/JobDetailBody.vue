@@ -650,6 +650,68 @@ const copyShareLink = async () => {
 </script>
 
 <style scoped lang="scss">
+.job-vldl-hero-card {
+  background: linear-gradient(135deg, #0f274a 0%, #173665 58%, #1d4ed8 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 14px 32px -12px rgba(15, 39, 74, 0.42) !important;
+
+  :deep(.job-vldl-company-logo) {
+    background: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+  }
+
+  :deep(.job-vldl-company-name) {
+    color: rgba(255, 255, 255, 0.88) !important;
+
+    &:hover {
+      color: #ffffff !important;
+    }
+  }
+
+  :deep(.job-vldl-badge-verified) {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #e0f2fe !important;
+  }
+
+  :deep(.job-vldl-job-title) {
+    color: #ffffff !important;
+  }
+
+  :deep(.quick-meta-item) {
+    color: rgba(255, 255, 255, 0.82) !important;
+
+    svg {
+      color: rgba(255, 255, 255, 0.72) !important;
+    }
+
+    &.is-salary {
+      color: #fde047 !important;
+
+      svg {
+        color: #fde047 !important;
+      }
+    }
+  }
+
+  :deep(.job-vldl-share-icon-btn) {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.22) !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+    }
+
+    &.is-copied {
+      background: rgba(34, 197, 94, 0.22) !important;
+      border-color: #4ade80 !important;
+      color: #4ade80 !important;
+    }
+  }
+}
+
 .sidebar-company-title-link {
   display: inline-block;
   text-decoration: none;
