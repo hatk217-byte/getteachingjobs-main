@@ -3,12 +3,22 @@ import mammoth from 'mammoth'
 interface ParsedJobData {
   title?: string | null
   description?: string | null
+  categories?: string[] | null
+  employmentType?: string | null
+  grades?: string[] | null
+  locations?: string[] | null
+  nationalityPreference?: string | null
+  qualifications?: string[] | null
+  certificates?: string[] | null
+  experience?: string | null
+  benefits?: string[] | null
   workMode?: 'On-site' | 'Hybrid' | 'Online' | null
   vacancies?: number | null
   startDate?: string | null
   contractLength?: string | null
   workingSchedule?: string | null
   currency?: 'VND' | 'USD' | null
+  salaryPeriod?: 'month' | 'hour' | 'year' | null
   isNegotiable?: boolean
   salaryMin?: number | null
   salaryMax?: number | null
@@ -19,18 +29,28 @@ interface ParsedJobData {
 }
 
 const EXTRACTION_PROMPT = `You are a recruitment assistant for GetTeachingJobs.vn (a Vietnam teaching job board).
-Extract structured job posting details from the provided Job Description (JD) document.
-Return ONLY a valid JSON object with these exact keys (use null if a field is not mentioned):
+Extract ALL structured job posting details from the provided Job Description (JD) document.
+Return ONLY a valid JSON object with these exact keys (use null or [] if not mentioned):
 {
-  "title": "Concise job title in English or original language",
+  "title": "Concise job title",
   "description": "Clean HTML summary of responsibilities, requirements, and benefits using <p>, <strong>, <ul>, <li> tags only",
+  "categories": ["e.g. English Teacher", "IELTS", "ESL", "Math", "Science", "Kindergarten", "Academic Manager"],
+  "employmentType": "Full-time" | "Part-time" | "Contract" | "Internship" | null,
+  "grades": ["e.g. Kindergarten", "Primary", "Secondary", "High School", "Adults", "University"],
+  "locations": ["Vietnam city/province names in English, e.g. Ho Chi Minh City, Hanoi, Da Nang"],
+  "nationalityPreference": "Native Only" | "Native Preferred" | "Open to All" | "No Preference" | null,
+  "qualifications": ["e.g. Bachelor's Degree", "Master's Degree", "Teaching License"],
+  "certificates": ["e.g. TEFL", "TESOL", "CELTA", "IELTS 7.5+", "DELTA", "PGCE"],
+  "experience": "e.g. No experience" | "1 year" | "2 years" | "3 years" | "5+ years" | null,
+  "benefits": ["e.g. Work Permit", "Health Insurance", "Flight Allowance", "Housing", "Paid Leave", "Bonus", "Visa"],
   "workMode": "On-site" | "Hybrid" | "Online" | null,
   "vacancies": number or null,
   "startDate": "e.g. August 2026 or Immediate" or null,
   "contractLength": "e.g. 1 Year (Renewable)" or null,
   "workingSchedule": "e.g. 20 teaching hours/week, Mon-Fri" or null,
   "currency": "VND" | "USD" | null,
-  "isNegotiable": boolean (true if salary is negotiable/competitive with no numbers),
+  "salaryPeriod": "month" | "hour" | "year" | null,
+  "isNegotiable": boolean (true ONLY if no salary numbers are mentioned),
   "salaryMin": number or null (raw numeric value, e.g. 35000000 for 35 million VND or 1500 for $1500 USD),
   "salaryMax": number or null (raw numeric value),
   "salaryRateType": "Net" | "Gross" | null,

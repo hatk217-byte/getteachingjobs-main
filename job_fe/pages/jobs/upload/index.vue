@@ -1432,6 +1432,28 @@ const jdImportError = ref(false)
 const showJdPasteBox = ref(false)
 const jdPasteText = ref('')
 
+const fuzzyMatchOptions = <T extends { label: string; value?: any }>(
+  extracted: string[] | null | undefined,
+  options: T[],
+): T[] => {
+  if (!Array.isArray(extracted) || !extracted.length || !options.length) return []
+  const matched: T[] = []
+  const seen = new Set<string>()
+  for (const raw of extracted) {
+    const q = String(raw || '').toLowerCase().trim()
+    if (!q) continue
+    const hit = options.find((opt) => {
+      const lbl = String(opt.label || '').toLowerCase()
+      return lbl.includes(q) || q.includes(lbl) || q.split(/\s+/).some((w) => w.length >= 4 && lbl.includes(w))
+    })
+    if (hit && !seen.has(hit.label)) {
+      seen.add(hit.label)
+      matched.push(hit)
+    }
+  }
+  return matched
+}
+
 const applyExtractedJdData = (d: Record<string, any>, sourceLabel: string) => {
   if (d.title) {
     job.value.title = String(d.title)
@@ -1441,6 +1463,68 @@ const applyExtractedJdData = (d: Record<string, any>, sourceLabel: string) => {
     job.value.detailDescription = String(d.description)
     jobErrors.value.detailDescription = ''
   }
+
+  // Dropdowns: Teaching Subject, Employment Type, Grade, Location
+  if (Array.isArray(d.categories) && d.categories.length) {
+    const hits = fuzzyMatchOptions(d.categories, categoryItemsSearchable.value)
+    if (hits.length) {
+      categoryForSelect.value = hits
+      jobErrors.value.category = ''
+    }
+  }
+  if (d.employmentType) {
+    const hits = fuzzyMatchOptions([String(d.employmentType)], employmentTypeSelectItems.value)
+    if (hits.length) {
+      employmentTypeForSelect.value = hits[0]
+      jobErrors.value.employmentType = ''
+    }
+  }
+  if (Array.isArray(d.grades) && d.grades.length) {
+    const hits = fuzzyMatchOptions(d.grades, gradeSelectItems.value)
+    if (hits.length) {
+      gradeForSelect.value = hits
+      jobErrors.value.grade = ''
+    }
+  }
+  if (Array.isArray(d.locations) && d.locations.length) {
+    const hits = fuzzyMatchOptions(d.locations, locationItemsSearchable.value)
+    if (hits.length) {
+      locationForSelect.value = hits
+      jobErrors.value.location = ''
+    }
+  }
+
+  // Candidate Requirements dropdowns
+  if (d.nationalityPreference && ['Native Only', 'Native Preferred', 'Open to All', 'No Preference'].includes(d.nationalityPreference)) {
+    jobNationalityPreference.value = d.nationalityPreference
+  }
+  if (Array.isArray(d.qualifications) && d.qualifications.length) {
+    const hits = fuzzyMatchOptions(d.qualifications, requiredQualificationSelectItems.value)
+    if (hits.length) {
+      requiredQualificationForSelect.value = hits
+      jobErrors.value.requiredQualification = ''
+    }
+  }
+  if (Array.isArray(d.certificates) && d.certificates.length) {
+    const certOpts = teachingCertificateOptions.map((c) => (typeof c === 'string' ? { label: c, value: c } : c))
+    const hits = fuzzyMatchOptions(d.certificates, certOpts)
+    if (hits.length) {
+      certificatesForSelect.value = hits.map((h) => h.value ?? h.label)
+    }
+  }
+  if (d.experience) {
+    const hits = fuzzyMatchOptions([String(d.experience)], experienceItems.value)
+    if (hits.length && hits[0]?.value !== undefined) {
+      job.value.experience = hits[0].value
+    }
+  }
+  if (Array.isArray(d.benefits) && d.benefits.length) {
+    const hits = fuzzyMatchOptions(d.benefits, benefitSelectItems.value)
+    if (hits.length) {
+      benefitsForSelect.value = hits
+    }
+  }
+
   let hasOptional = false
   if (d.workMode && ['On-site', 'Hybrid', 'Online'].includes(d.workMode)) {
     jobWorkMode.value = d.workMode
@@ -1488,7 +1572,6 @@ const applyExtractedJdData = (d: Record<string, any>, sourceLabel: string) => {
     job.value.phone = String(d.phone)
   }
 
-  // Auto-open all 3 sections after extraction so the employer can review
   step2BasicOpen.value = true
   step2CandidateOpen.value = true
   step2ContactOpen.value = true
