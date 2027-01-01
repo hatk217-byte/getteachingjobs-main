@@ -1,7 +1,9 @@
 <template>
   <div>
-    <ServiceAnnouncementBar />
-    <AppHeader />
+    <div class="sticky-top-shell">
+      <ServiceAnnouncementBar />
+      <AppHeader />
+    </div>
     <div>
       <slot />
     </div>
@@ -17,4 +19,10 @@ defineComponent({
 })
 </script>
 
-<style scoped></style>
+<style scoped>
+.sticky-top-shell {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+</style>
