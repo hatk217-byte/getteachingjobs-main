@@ -40,6 +40,7 @@
     "encoding-japanese": "^2.2.0",
     "eslint": "^9.26.0",
     "heic2any": "^0.0.4",
+    "mammoth": "^1.13.1",
     "maska": "^3.1.1",
     "nuxt": "^3.17.2",
     "pinia": "^3.0.2",

@@ -354,6 +354,27 @@
 
           <!-- Step 2: Job Details -->
           <div v-show="wizardStep === 1">
+            <!-- Quick Import from JD (PDF / DOCX) -->
+            <div class="jd-import-bar">
+              <div class="jd-import-copy">
+                <strong class="jd-import-title">Have a Job Description file?</strong>
+                <span class="jd-import-desc">Upload a PDF or DOCX to auto-fill this form in seconds.</span>
+                <p v-if="jdImportStatus" class="jd-import-status" :class="{ 'is-error': jdImportError }">
+                  {{ jdImportStatus }}
+                </p>
+              </div>
+              <label class="jd-import-btn" :class="{ 'is-loading': isImportingJd }">
+                <input
+                  type="file"
+                  accept=".pdf,.docx,.txt"
+                  hidden
+                  :disabled="isImportingJd"
+                  @change="handleImportJd"
+                />
+                <span>{{ isImportingJd ? 'Extracting...' : 'Import JD (PDF / DOCX)' }}</span>
+              </label>
+            </div>
+
             <section class="employer-step-panel employer-step-detail-wrap">
               <UCollapsible
                 v-model:open="step2BasicOpen"
@@ -1372,6 +1393,96 @@ const teachingCertificateOptions = [
 // State for new and refined fields
 const isNegotiable = ref(false)
 const showAdditionalBasicFields = ref(false)
+const isImportingJd = ref(false)
+const jdImportStatus = ref('')
+const jdImportError = ref(false)
+
+const handleImportJd = async (event: Event) => {
+  const input = event.target as HTMLInputElement
+  const file = input?.files?.[0]
+  if (!file) return
+
+  isImportingJd.value = true
+  jdImportStatus.value = ''
+  jdImportError.value = false
+
+  try {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const res = await $fetch<{ success: boolean; data: Record<string, any> }>('/api/parse-jd', {
+      method: 'POST',
+      body: formData,
+    })
+
+    const d = res?.data
+    if (!d) throw new Error('No data extracted')
+
+    if (d.title) {
+      job.value.title = String(d.title)
+      jobErrors.value.title = ''
+    }
+    if (d.description) {
+      job.value.detailDescription = String(d.description)
+      jobErrors.value.detailDescription = ''
+    }
+    let hasOptional = false
+    if (d.workMode && ['On-site', 'Hybrid', 'Online'].includes(d.workMode)) {
+      jobWorkMode.value = d.workMode
+      hasOptional = true
+    }
+    if (typeof d.vacancies === 'number' && d.vacancies >= 1) {
+      jobVacancies.value = d.vacancies
+      hasOptional = true
+    }
+    if (d.startDate) {
+      jobStartDate.value = String(d.startDate)
+      hasOptional = true
+    }
+    if (d.contractLength) {
+      jobContractLength.value = String(d.contractLength)
+      hasOptional = true
+    }
+    if (d.workingSchedule) {
+      jobWorkingSchedule.value = String(d.workingSchedule)
+      hasOptional = true
+    }
+    if (hasOptional) {
+      showAdditionalBasicFields.value = true
+    }
+    if (d.currency && ['VND', 'USD'].includes(d.currency)) {
+      jobCurrency.value = d.currency
+    }
+    if (d.salaryRateType && ['Net', 'Gross'].includes(d.salaryRateType)) {
+      jobSalaryRateType.value = d.salaryRateType
+    }
+    if (d.isNegotiable) {
+      isNegotiable.value = true
+    } else if (typeof d.salaryMin === 'number' || typeof d.salaryMax === 'number') {
+      isNegotiable.value = false
+      if (typeof d.salaryMin === 'number') job.value.salaryMin = String(d.salaryMin)
+      if (typeof d.salaryMax === 'number') job.value.salaryMax = String(d.salaryMax)
+    }
+    if (d.address) {
+      job.value.address = String(d.address)
+    }
+    if (d.email) {
+      job.value.email = String(d.email)
+    }
+    if (d.phone) {
+      job.value.phone = String(d.phone)
+    }
+
+    jdImportStatus.value = `Imported "${file.name}". Please review the pre-filled fields below.`
+  } catch (err: any) {
+    jdImportError.value = true
+    jdImportStatus.value =
+      err?.data?.statusMessage || err?.statusMessage || err?.message || 'Could not extract JD. Please try a PDF or DOCX file.'
+  } finally {
+    isImportingJd.value = false
+    if (input) input.value = ''
+  }
+}
 const jobCurrency = ref('VND')
 const jobSalaryPeriod = ref<number>(1)
 const jobSalaryRateType = ref('Net')
@@ -3294,6 +3405,77 @@ function validateJobFields(): boolean {
 
 .page-job-upload :deep(.job-vselect .v-select .vs__actions) {
   padding-left: 6px;
+}
+
+.jd-import-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.jd-import-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.jd-import-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.jd-import-desc {
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.jd-import-status {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #15803d;
+
+  &.is-error {
+    color: #dc2626;
+  }
+}
+
+.jd-import-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #1d4ed8;
+  }
+
+  &.is-loading {
+    opacity: 0.7;
+    cursor: wait;
+  }
 }
 
 .optional-fields-toggle {
