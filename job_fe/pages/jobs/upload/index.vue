@@ -94,9 +94,9 @@
             <section class="employer-step-panel">
               <!-- Case 1: Existing School Profile Selected -->
               <div v-if="selectedSchool" class="school-selected-card">
-                <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-slate-200/90">
-                  <div class="flex items-start gap-3.5 min-w-0">
-                    <div class="school-profile-avatar !w-12 !h-12 !rounded-xl shrink-0">
+                <div class="selected-school-box">
+                  <div class="selected-school-left">
+                    <div class="selected-school-avatar">
                       <img
                         v-if="selectedSchool.logo && !selectedSchoolLogoError"
                         :src="normalizeCompanyLogo(selectedSchool.logo) ?? undefined"
@@ -106,16 +106,12 @@
                       />
                       <span v-else>{{ getSchoolInitials(selectedSchool.name) }}</span>
                     </div>
-                    <div class="min-w-0">
-                      <div class="flex items-center flex-wrap gap-2 mb-1">
-                        <h3 class="text-[15px] font-semibold text-slate-900 leading-snug m-0">
-                          {{ selectedSchool.name }}
-                        </h3>
-                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full">
-                          Verified
-                        </span>
+                    <div class="selected-school-info">
+                      <div class="selected-school-name-row">
+                        <div class="selected-school-name">{{ selectedSchool.name }}</div>
+                        <span class="selected-school-verified">Verified</span>
                       </div>
-                      <p v-if="selectedSchool.address || selectedSchool.taxAddress" class="text-[13px] text-slate-500 leading-relaxed m-0">
+                      <p v-if="selectedSchool.address || selectedSchool.taxAddress" class="selected-school-addr">
                         {{ cleanHtml(selectedSchool.address || selectedSchool.taxAddress) }}
                       </p>
                     </div>
@@ -123,37 +119,21 @@
 
                   <button
                     type="button"
-                    class="shrink-0 text-xs font-semibold text-slate-600 hover:text-blue-600 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-blue-200 hover:bg-blue-50/50 transition-colors cursor-pointer"
+                    class="selected-school-change"
                     @click="resetSchoolSelection()"
                   >
                     Change
                   </button>
                 </div>
 
-                <div class="employer-actions mt-5">
+                <div class="employer-actions mt-4">
                   <button
                     type="button"
                     class="employer-primary-btn"
                     data-company-confirm
                     @click="confirmCreateSchool()"
                   >
-                    {{ $t('job.uploadJob.continueNext') }}
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      style="margin-left: 5px"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M5 12h14M12 5l7 7-7 7"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
+                    Next &rarr;
                   </button>
                 </div>
               </div>
@@ -3357,6 +3337,106 @@ function validateJobFields(): boolean {
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
+  }
+}
+
+.selected-school-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.selected-school-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.selected-school-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.selected-school-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.selected-school-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selected-school-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.selected-school-verified {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.selected-school-addr {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.selected-school-change {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #2563eb;
   }
 }
 </style>
