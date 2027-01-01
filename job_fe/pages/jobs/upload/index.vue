@@ -834,7 +834,7 @@
                       </div>
 
                       <div v-else class="text-xs text-slate-500 italic py-1">
-                        ℹ️ Mức lương được ghi nhận là "Thỏa thuận" (Negotiable) — ứng viên và trường sẽ thảo luận chi tiết khi phỏng vấn.
+                        Salary will be displayed as "Negotiable" and discussed directly during the interview.
                       </div>
                     </div>
 
