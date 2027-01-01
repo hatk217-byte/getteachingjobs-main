@@ -49,7 +49,7 @@
           <span>Upload Resume</span>
         </label>
         <p class="apply-vldl-cv-hint">
-          Please upload .doc, .docx or .pdf file (max 3MB, unencrypted)
+          PDF, DOC, DOCX, max 3 MB
         </p>
       </div>
 
