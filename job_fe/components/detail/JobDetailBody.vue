@@ -379,7 +379,6 @@
               </div>
 
               <div class="other-job-right">
-                <span class="other-job-date">{{ formatOtherJobDate(oj.postedDate) }}</span>
                 <svg class="other-job-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
@@ -394,9 +393,6 @@
         <div class="similar-header-row">
           <div class="similar-header-left">
             <h2 class="similar-section-title">Similar Teaching Jobs</h2>
-            <p class="similar-section-desc">
-              Explore more teaching opportunities tailored to your background and expertise.
-            </p>
           </div>
           <NuxtLink to="/jobs/search" class="view-all-link">
             <span>View All</span>
@@ -415,12 +411,13 @@
             class="similar-job-card"
           >
             <div class="similar-card-top">
-              <div class="similar-card-logo" :class="{ 'has-image': !!sj.companyLogo }">
+              <div class="similar-card-logo" :class="{ 'has-image': !!sj.companyLogo && !failedLogos.has(sj.id) }">
                 <img
-                  v-if="sj.companyLogo"
+                  v-if="sj.companyLogo && !failedLogos.has(sj.id)"
                   :src="sj.companyLogo"
                   :alt="`${sj.companyName} logo`"
                   loading="lazy"
+                  @error="markLogoFailed(sj.id)"
                 />
                 <span v-else>{{ (sj.companyName || 'CT').slice(0, 2).toUpperCase() }}</span>
               </div>
@@ -429,22 +426,12 @@
                 <h3 class="similar-card-title">{{ sj.title }}</h3>
                 <p class="similar-card-company">{{ sj.companyName }}</p>
               </div>
-
-              <span class="similar-card-fire" title="Featured Job">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-red-500" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177 7.547 7.547 0 01-1.705-1.715.75.75 0 00-1.152-.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 011.925-3.546 3.75 3.75 0 013.255 3.718z" clip-rule="evenodd" />
-                </svg>
-              </span>
             </div>
 
             <div class="similar-card-bottom">
               <div class="similar-card-meta">
                 <span v-if="getFullLocationTextFor(sj)" class="similar-card-loc">
-                  📍 {{ getFullLocationTextFor(sj).split(',')[0] }}
-                </span>
-                <span v-if="getFullLocationTextFor(sj) && sj.createdAt" class="meta-dot">·</span>
-                <span v-if="sj.createdAt" class="similar-card-time">
-                  {{ timeAgoFor(sj.createdAt) }}
+                  {{ getFullLocationTextFor(sj).split(',')[0] }}
                 </span>
               </div>
               <div class="similar-card-salary">
@@ -594,6 +581,13 @@ const companyIntroText = computed(() => {
   if (props.job.note?.trim()) return props.job.note.trim()
   return `${props.job.companyName || 'Employer'} is a reputable educational institution recruiting via GetTeachingJobs.vn.`
 })
+
+const failedLogos = ref<Set<string | number>>(new Set())
+const markLogoFailed = (id: string | number) => {
+  const next = new Set(failedLogos.value)
+  next.add(id)
+  failedLogos.value = next
+}
 
 const getOtherJobLocation = (oj: any) => {
   if (!oj.location) return ''
