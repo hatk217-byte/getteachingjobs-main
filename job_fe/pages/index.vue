@@ -522,7 +522,6 @@
                 </div>
               </div>
             </article>
-            <ServiceInFeedBanner v-if="index === 2" />
             </template>
           </div>
         </div>
