@@ -286,17 +286,9 @@
               </div>
             </div>
 
-            <p class="sidebar-company-desc">
+            <p class="sidebar-company-desc !mb-0">
               {{ companyIntroText }}
             </p>
-
-            <div v-if="fullLocationText" class="sidebar-location-row">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>{{ fullLocationText }}</span>
-            </div>
           </section>
 
           <!-- Sidebar Card 2: Notice for Applicants -->
