@@ -1475,8 +1475,8 @@ const applyExtractedJdData = (d: Record<string, any>, sourceLabel: string) => {
   if (d.employmentType) {
     const hits = fuzzyMatchOptions([String(d.employmentType)], employmentTypeSelectItems.value)
     if (hits.length) {
-      employmentTypeForSelect.value = hits[0]
-      jobErrors.value.employmentType = ''
+      typeOfEmploymentForSelect.value = hits
+      jobErrors.value.typeOfEmployment = ''
     }
   }
   if (Array.isArray(d.grades) && d.grades.length) {
@@ -1487,7 +1487,7 @@ const applyExtractedJdData = (d: Record<string, any>, sourceLabel: string) => {
     }
   }
   if (Array.isArray(d.locations) && d.locations.length) {
-    const hits = fuzzyMatchOptions(d.locations, locationItemsSearchable.value)
+    const hits = fuzzyMatchOptions(d.locations, locationSelectItems.value)
     if (hits.length) {
       locationForSelect.value = hits
       jobErrors.value.location = ''
@@ -1519,7 +1519,7 @@ const applyExtractedJdData = (d: Record<string, any>, sourceLabel: string) => {
     }
   }
   if (Array.isArray(d.benefits) && d.benefits.length) {
-    const hits = fuzzyMatchOptions(d.benefits, benefitSelectItems.value)
+    const hits = fuzzyMatchOptions(d.benefits, jobBenefitsSelectItems.value)
     if (hits.length) {
       benefitsForSelect.value = hits
     }
