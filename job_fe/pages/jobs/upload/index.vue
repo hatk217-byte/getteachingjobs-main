@@ -669,24 +669,24 @@
                     </div>
 
                     <!-- Salary & Compensation Component -->
-                    <div class="mt-4 p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-4">
-                      <div class="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-slate-200/70">
-                        <span class="text-sm font-semibold text-slate-800">
+                    <div class="salary-comp-box">
+                      <div class="salary-comp-header">
+                        <span class="salary-comp-title">
                           Salary &amp; Compensation
                         </span>
                         <!-- Negotiable Checkbox -->
-                        <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-600 select-none hover:text-slate-900">
+                        <label class="salary-negotiable-label">
                           <input
                             v-model="isNegotiable"
                             type="checkbox"
-                            class="w-4 h-4 rounded accent-blue-600 border-slate-300 cursor-pointer"
+                            class="salary-negotiable-checkbox"
                             @change="onNegotiableChange"
                           />
                           <span>{{ $t('job.uploadJob.isNegotiableLabel') }}</span>
                         </label>
                       </div>
 
-                      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      <div class="salary-comp-grid-3">
                         <!-- 1. Currency -->
                         <div class="employer-field-stack">
                           <label class="employer-input-label text-xs">
@@ -3298,5 +3298,65 @@ function validateJobFields(): boolean {
 
 .page-job-upload :deep(.job-vselect .v-select .vs__actions) {
   padding-left: 6px;
+}
+
+.salary-comp-box {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.salary-comp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.salary-comp-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.salary-negotiable-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  user-select: none;
+
+  &:hover {
+    color: #0f172a;
+  }
+}
+
+.salary-negotiable-checkbox {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.salary-comp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
