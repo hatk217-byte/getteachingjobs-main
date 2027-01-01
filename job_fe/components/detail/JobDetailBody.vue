@@ -624,10 +624,10 @@ const copyShareLink = async () => {
 <style scoped lang="scss">
 .job-vldl-support-sticky {
   position: sticky;
-  top: 88px;
-  background: linear-gradient(155deg, #eff6ff 0%, #ffffff 65%, #f0f9ff 100%);
-  border: 1px solid #bfdbfe !important;
-  box-shadow: 0 8px 22px -8px rgba(37, 99, 235, 0.16);
+  top: 112px;
+  background: linear-gradient(145deg, #0f274a 0%, #1d4ed8 65%, #2563eb 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 14px 30px -10px rgba(15, 39, 74, 0.45);
 }
 
 .support-sticky-pill {
@@ -635,8 +635,9 @@ const copyShareLink = async () => {
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #1d4ed8;
-  background: #dbeafe;
+  color: #fde047;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 3px 9px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -645,7 +646,7 @@ const copyShareLink = async () => {
 .support-sticky-title {
   font-size: 15.5px;
   font-weight: 800;
-  color: #0f274a;
+  color: #ffffff;
   line-height: 1.35;
   margin: 0 0 10px;
 }
@@ -663,14 +664,14 @@ const copyShareLink = async () => {
     padding-left: 14px;
     font-size: 13px;
     font-weight: 500;
-    color: #334155;
+    color: rgba(255, 255, 255, 0.92);
     line-height: 1.45;
 
     &::before {
       content: "•";
       position: absolute;
       left: 0;
-      color: #2563eb;
+      color: #4ade80;
       font-weight: 800;
     }
   }
@@ -683,15 +684,17 @@ const copyShareLink = async () => {
   width: 100%;
   padding: 11px 14px;
   border-radius: 10px;
-  background: #2563eb;
-  color: #ffffff;
+  background: #ffffff;
+  color: #0f274a;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
+  box-shadow: 0 4px 12px rgba(15, 39, 74, 0.22);
   transition: background 0.15s ease, transform 0.15s ease;
 
   &:hover {
-    background: #1d4ed8;
+    background: #fde047;
+    color: #0f274a;
     transform: translateY(-1px);
   }
 }
