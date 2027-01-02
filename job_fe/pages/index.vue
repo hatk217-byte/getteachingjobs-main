@@ -260,7 +260,7 @@
                   <span v-if="getEmploymentTypeText(job)" class="meta-item">
                     {{ getEmploymentTypeText(job) }}
                   </span>
-                  <span v-if="getExperienceText(job) && getExperienceText(job) !== 'Không yêu cầu'" class="meta-item">
+                  <span v-if="getExperienceText(job) && getExperienceText(job) !== 'Không yêu cầu' && getExperienceText(job).toLowerCase() !== 'no experience required'" class="meta-item">
                     {{ getExperienceText(job) }}
                   </span>
                 </div>
