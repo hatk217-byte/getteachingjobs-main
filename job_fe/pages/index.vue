@@ -367,7 +367,7 @@
               We match you directly with verified schools and English centres in Vietnam based on your qualifications, experience and expectations.
             </p>
             <div class="support-card-link">
-              <span>Explore Job Placement</span>
+              <span>Learn more</span>
               <span class="card-arrow" aria-hidden="true">→</span>
             </div>
           </NuxtLink>
@@ -391,7 +391,7 @@
               Step-by-step support for Business Visas (DN1), E-visas, and Working Visas (LD1/LD2), with fast-track processing and entry guidance.
             </p>
             <div class="support-card-link">
-              <span>Explore Visa Service</span>
+              <span>Learn more</span>
               <span class="card-arrow" aria-hidden="true">→</span>
             </div>
           </NuxtLink>
@@ -412,7 +412,7 @@
               End-to-end overseas Apostille and consular legalization for your degree, teaching certificate, and police check to meet Vietnam's requirements.
             </p>
             <div class="support-card-link">
-              <span>Explore Apostille - Legalization</span>
+              <span>Learn more</span>
               <span class="card-arrow" aria-hidden="true">→</span>
             </div>
           </NuxtLink>
@@ -2092,5 +2092,11 @@ const userMenuItems = computed(() => {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid #f1f5f9;
+}
+
+.teacher-support-block .support-card-link {
+  color: #2563eb !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
 }
 </style>
