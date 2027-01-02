@@ -356,9 +356,6 @@
                 </svg>
               </div>
               <span class="support-card-badge support-badge-hot">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 0 0-1.071-.136 9.742 9.742 0 0 0-3.539 6.177A7.547 7.547 0 0 1 6.6 7.25a.75.75 0 0 0-1.127.876c1.07 2.766 2.455 4.542 2.773 6.643a6.837 6.837 0 0 0-.47 1.838A5.998 5.998 0 0 1 6 12a.75.75 0 0 0-1.393-.377C4.195 12.43 3.75 13.914 3.75 15.5c0 4.556 3.694 8.25 8.25 8.25s8.25-3.694 8.25-8.25a8.21 8.21 0 0 0-2.316-5.787 10.74 10.74 0 0 0-4.971-7.427ZM12 21.25c-3.175 0-5.75-2.575-5.75-5.75 0-.825.176-1.61.492-2.319.648 1.487 1.868 2.658 3.385 3.197a.75.75 0 0 0 .97-.733c-.02-.857.172-1.748.583-2.6.438-.908 1.11-1.728 1.995-2.427A6.71 6.71 0 0 1 17.75 15.5c0 3.175-2.575 5.75-5.75 5.75Z" clip-rule="evenodd" />
-                </svg>
                 <span>Hot Service</span>
               </span>
             </div>
@@ -2098,5 +2095,23 @@ const userMenuItems = computed(() => {
   color: #2563eb !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
+}
+
+.teacher-support-block .support-card-badge {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  padding: 4px 10px !important;
+  border: none !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border-radius: 999px !important;
+}
+
+.teacher-support-block .support-card-badge.support-badge-hot {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+  font-weight: 600 !important;
 }
 </style>
