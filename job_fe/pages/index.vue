@@ -325,7 +325,10 @@
             </div>
             <div class="category-info">
               <h3 class="category-name">{{ cat.name }}</h3>
-              <span class="category-count">({{ cat.countText }})</span>
+              <span class="category-count">
+                <strong class="category-count-num">{{ cat.countText.split(' ')[0] }}</strong>
+                {{ cat.countText.split(' ').slice(1).join(' ') }}
+              </span>
             </div>
           </NuxtLink>
         </div>
@@ -2127,5 +2130,27 @@ const userMenuItems = computed(() => {
 
 .animate-slide-right-1 {
   animation: slideRight1 1.2s ease-out forwards;
+}
+
+.popular-categories-block .category-card {
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd !important;
+    box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.14) !important;
+  }
+}
+
+.popular-categories-block .category-icon {
+  background: #eff6ff !important;
+  border: 1px solid #dbeafe !important;
+}
+
+.popular-categories-block .category-count-num {
+  color: #2563eb;
+  font-weight: 600;
 }
 </style>
