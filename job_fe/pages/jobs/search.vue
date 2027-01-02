@@ -313,7 +313,7 @@
                       class="job-row-apply"
                       @click.stop
                     >
-                      <span>Apply Now</span>
+                      <span>Apply</span>
                       <span class="apply-arrow" aria-hidden="true">→</span>
                     </NuxtLink>
                   </div>
