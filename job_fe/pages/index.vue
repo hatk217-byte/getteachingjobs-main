@@ -2101,11 +2101,11 @@ const userMenuItems = computed(() => {
   text-transform: none !important;
   letter-spacing: 0 !important;
   font-size: 11.5px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   padding: 4px 10px !important;
   border: none !important;
-  background: #f1f5f9 !important;
-  color: #475569 !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
   border-radius: 999px !important;
 }
 
