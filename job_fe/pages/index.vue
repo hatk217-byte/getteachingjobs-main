@@ -341,7 +341,7 @@
           <span class="support-kicker">✦ Dedicated Educator Care</span>
           <h2>Teacher Support & Services</h2>
           <p class="section-subtitle">
-            Job placement, visas, work permits &amp; document legalization.
+            Job Placement, Visa, Apostille &amp; Work Permit
           </p>
         </div>
 
