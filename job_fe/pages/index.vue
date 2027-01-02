@@ -21,7 +21,7 @@
             </div>
             <h1>Get teaching jobs <span class="highlight-text"><span class="highlight-in">in</span> <em class="highlight-vietnam">Vietnam</em></span></h1>
             <p>
-              Over <strong>700+</strong> teaching positions, <strong>200+</strong> verified international schools & language academies across Vietnam.
+              <strong>700+</strong> jobs at <strong>200+</strong> verified schools &amp; centers in Vietnam.
             </p>
 
             <form
@@ -200,7 +200,7 @@
         <div class="section-head section-head-center">
           <h2>Urgent Hiring</h2>
           <p class="section-subtitle">
-            High-priority teaching positions with immediate start dates.
+            Start teaching right away.
           </p>
         </div>
 
@@ -303,7 +303,7 @@
         <div class="section-head section-head-center">
           <h2>Popular Teaching Categories</h2>
           <p class="section-subtitle">
-            Explore 700+ diverse teaching opportunities across disciplines and grade levels
+            Browse by subject and grade.
           </p>
         </div>
 
@@ -341,7 +341,7 @@
           <span class="support-kicker">✦ Dedicated Educator Care</span>
           <h2>Teacher Support & Services</h2>
           <p class="section-subtitle">
-            From verified job placement and visa applications to consular legalization, dedicated and professional support for educators in Vietnam.
+            Job placement, visas, work permits &amp; document legalization.
           </p>
         </div>
 
@@ -440,7 +440,7 @@
           <div>
             <h2>Top Hiring Schools & Centers</h2>
             <p class="section-subtitle">
-              Discover top employers and educational institutions actively recruiting
+              See who's hiring now.
             </p>
           </div>
           <NuxtLink to="/companies" class="section-head-link">
@@ -500,7 +500,7 @@
           <div>
             <h2>Popular Locations</h2>
             <p class="section-subtitle">
-              Discover teaching opportunities in Vietnam's most vibrant educational hubs
+              Find teaching jobs by city.
             </p>
           </div>
           <NuxtLink to="/jobs/search" class="section-head-link">
