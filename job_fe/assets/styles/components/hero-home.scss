@@ -13,12 +13,13 @@
 }
 
 .hero-home {
-  --hero-frame-height: calc(100vh - var(--app-header-height, 74px));
-  --hero-frame-height: calc(100svh - var(--app-header-height, 74px));
-  --hero-frame-height: calc(100dvh - var(--app-header-height, 74px));
+  --hero-frame-height: 100vh;
+  --hero-frame-height: 100svh;
+  --hero-frame-height: 100dvh;
   position: relative;
   min-height: var(--hero-frame-height);
-  padding: 0;
+  margin-top: calc(var(--app-header-height, 74px) * -1);
+  padding: var(--app-header-height, 74px) 0 0;
   background: #ffffff;
   overflow: hidden;
   display: flex;
