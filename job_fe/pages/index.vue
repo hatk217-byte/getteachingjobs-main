@@ -230,13 +230,16 @@
               </div>
 
               <div class="job-row-content">
-                <NuxtLink
-                  :to="`/jobs/${job.id}`"
-                  class="job-row-title-link"
-                  @click.stop
-                >
-                  <h3 class="job-row-title">{{ job.title }}</h3>
-                </NuxtLink>
+                <div class="urgent-card-top">
+                  <NuxtLink
+                    :to="`/jobs/${job.id}`"
+                    class="job-row-title-link"
+                    @click.stop
+                  >
+                    <h3 class="job-row-title">{{ job.title }}</h3>
+                  </NuxtLink>
+                  <span class="urgent-pill-badge">Urgent</span>
+                </div>
 
                 <div class="job-row-company">
                   <NuxtLink
@@ -252,7 +255,7 @@
 
                 <div class="job-row-meta">
                   <span v-if="getFullLocationText(job)" class="meta-item">
-                    {{ truncateText(getFullLocationText(job), 32) }}
+                    {{ truncateText(getFullLocationText(job), 24) }}
                   </span>
                   <span v-if="getEmploymentTypeText(job)" class="meta-item">
                     {{ getEmploymentTypeText(job) }}
@@ -260,31 +263,22 @@
                   <span v-if="getExperienceText(job) && getExperienceText(job) !== 'Không yêu cầu'" class="meta-item">
                     {{ getExperienceText(job) }}
                   </span>
-                  <span v-if="job.createdAt" class="meta-item meta-item-date">
-                    {{ timeAgo(job.createdAt) }}
-                  </span>
                 </div>
 
-                <div class="job-row-salary">
-                  {{ formatSalaryRange(job) }}
+                <div class="urgent-card-footer">
+                  <div class="job-row-salary">
+                    {{ formatSalaryRange(job) }}
+                  </div>
+
+                  <NuxtLink
+                    :to="`/jobs/${job.id}`"
+                    class="job-row-apply"
+                    @click.stop
+                  >
+                    <span>Apply Now</span>
+                    <span class="apply-arrow" aria-hidden="true">&rarr;</span>
+                  </NuxtLink>
                 </div>
-              </div>
-
-              <div class="job-row-side">
-                <span class="job-fire-icon" title="Urgent" aria-label="Urgent">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="text-red-500" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177 7.547 7.547 0 01-1.705-1.715.75.75 0 00-1.152-.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 011.925-3.546 3.75 3.75 0 013.255 3.718z" clip-rule="evenodd" />
-                  </svg>
-                </span>
-
-                <NuxtLink
-                  :to="`/jobs/${job.id}`"
-                  class="job-row-apply"
-                  @click.stop
-                >
-                  <span>Apply Now</span>
-                  <span class="apply-arrow" aria-hidden="true">→</span>
-                </NuxtLink>
               </div>
             </article>
           </div>
@@ -2044,5 +2038,59 @@ const userMenuItems = computed(() => {
 .popular-categories-block .category-count-num {
   color: #2563eb;
   font-weight: 600;
+}
+
+.urgent-jobs-block .job-list-urgent {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.urgent-jobs-block .job-row-urgent {
+  align-items: flex-start !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd !important;
+    box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.14) !important;
+  }
+}
+
+.urgent-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.urgent-pill-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.urgent-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
 }
 </style>
