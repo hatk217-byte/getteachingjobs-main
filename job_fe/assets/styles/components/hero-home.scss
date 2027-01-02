@@ -19,7 +19,7 @@
   position: relative;
   min-height: var(--hero-frame-height);
   padding: 0;
-  background: linear-gradient(165deg, #f4f8ff 0%, #fafcff 34%, #ffffff 68%);
+  background: #ffffff;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -52,9 +52,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle 750px at 5% 5%, rgba(37, 99, 235, 0.065) 0%, transparent 65%),
-    radial-gradient(circle 820px at 95% 30%, rgba(56, 189, 248, 0.055) 0%, transparent 68%),
-    radial-gradient(circle 600px at 10% 92%, rgba(99, 102, 241, 0.03) 0%, transparent 62%);
+    radial-gradient(circle 680px at 4% 6%, rgba(37, 99, 235, 0.045) 0%, transparent 62%),
+    radial-gradient(circle 720px at 96% 24%, rgba(56, 189, 248, 0.035) 0%, transparent 64%);
   pointer-events: none;
   z-index: 0;
 }
