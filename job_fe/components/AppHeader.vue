@@ -423,8 +423,8 @@ const menuItems = computed(() => {
     ]
   }
   return [
-    { label: 'Schools & Centers', to: ROUTE_PAGE.COMPANY.GET },
-    { label: 'Find Jobs', to: ROUTE_PAGE.SEARCH },
+    { label: 'Employers', to: ROUTE_PAGE.COMPANY.GET },
+    { label: 'Jobs', to: ROUTE_PAGE.SEARCH },
     { label: 'Teacher Services', to: '/teacher-support', hasDropdown: true },
     { label: 'Teacher Guides', to: '/blog' },
   ]
