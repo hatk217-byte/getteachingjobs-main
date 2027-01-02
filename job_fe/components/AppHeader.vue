@@ -425,7 +425,7 @@ const menuItems = computed(() => {
   return [
     { label: 'Schools & Centers', to: ROUTE_PAGE.COMPANY.GET },
     { label: 'Find Jobs', to: ROUTE_PAGE.SEARCH },
-    { label: 'Teacher Support', to: '/teacher-support', hasDropdown: true },
+    { label: 'Teacher Service', to: '/teacher-support', hasDropdown: true },
     { label: 'Teacher Guides', to: '/blog' },
   ]
 })
