@@ -42,7 +42,7 @@
             >
               <button
                 type="button"
-                class="site-nav__link site-nav__dropdown-trigger"
+                class="site-nav__link site-nav__dropdown-trigger is-services-highlight"
                 :class="{
                   'is-active': isServicesActive,
                   'is-open': isServicesDropdownOpen,
@@ -425,7 +425,7 @@ const menuItems = computed(() => {
   return [
     { label: 'Schools & Centers', to: ROUTE_PAGE.COMPANY.GET },
     { label: 'Find Jobs', to: ROUTE_PAGE.SEARCH },
-    { label: 'Teacher Service', to: '/teacher-support', hasDropdown: true },
+    { label: 'Teacher Services', to: '/teacher-support', hasDropdown: true },
     { label: 'Teacher Guides', to: '/blog' },
   ]
 })
@@ -524,4 +524,21 @@ onUnmounted(() => {
 
 <style lang="scss">
 @use '@/assets/styles/components/app-header.scss';
+
+.site-nav__dropdown-trigger.is-services-highlight {
+  color: #1d4ed8 !important;
+  font-weight: 600 !important;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 6px 12px !important;
+  border-radius: 999px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover,
+  &.is-open {
+    background: #dbeafe;
+    border-color: #bfdbfe;
+    color: #1e40af !important;
+  }
+}
 </style>
