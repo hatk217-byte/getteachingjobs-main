@@ -386,12 +386,12 @@
               </div>
               <span class="support-card-badge">Fast Track Available</span>
             </div>
-            <h3 class="support-card-title">Vietnam Visa Application</h3>
+            <h3 class="support-card-title">Vietnam Visa Service</h3>
             <p class="support-card-desc">
-              Official DN1 business visa invitation letters, working e-visas, and stay regularization without leaving Vietnam.
+              Step-by-step support for Business Visas (DN1), E-visas, and Working Visas (LD1/LD2), with fast-track processing and entry guidance.
             </p>
             <div class="support-card-link">
-              <span>Explore Visa Application</span>
+              <span>Explore Visa Service</span>
               <span class="card-arrow" aria-hidden="true">→</span>
             </div>
           </NuxtLink>
@@ -409,10 +409,10 @@
             </div>
             <h3 class="support-card-title">Apostille & Consular Legalization</h3>
             <p class="support-card-desc">
-              Apostille guidance, consular legalization routing, and certified translations for degrees, transcripts, TEFL, and police checks.
+              End-to-end overseas Apostille and consular legalization for your degree, teaching certificate, and police check to meet Vietnam's requirements.
             </p>
             <div class="support-card-link">
-              <span>Explore Legalization</span>
+              <span>Explore Apostille - Legalization</span>
               <span class="card-arrow" aria-hidden="true">→</span>
             </div>
           </NuxtLink>
