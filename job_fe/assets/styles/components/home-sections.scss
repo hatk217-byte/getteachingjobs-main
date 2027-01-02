@@ -67,17 +67,17 @@
 }
 
 .urgent-jobs-block {
-  background: #f8fafc !important;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff !important;
+  border-top: none;
+  border-bottom: 1px solid #f1f5f9;
   padding-top: 64px !important;
   padding-bottom: 76px !important;
 }
 
-/* Popular Categories Section — Clean Solid White */
+/* Popular Categories Section — Soft Slate */
 .popular-categories-block {
-  background: #ffffff !important;
-  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc !important;
+  border-bottom: none;
   padding-top: 72px !important;
   padding-bottom: 80px !important;
 }
@@ -912,7 +912,8 @@
 
 .featured-cities-block {
   background: #f8fafc !important;
-  border-bottom: 1px solid #e2e8f0;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: none;
   padding-top: 72px !important;
   padding-bottom: 88px !important;
 }
@@ -1648,9 +1649,9 @@
    Top Hiring Schools & Centers Section
    ========================================================================== */
 .top-institutions-block {
-  background: #f8fafc !important;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff !important;
+  border-top: none;
+  border-bottom: 1px solid #f1f5f9;
   padding-top: 76px !important;
   padding-bottom: 88px !important;
   scroll-margin-top: 80px;
