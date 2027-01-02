@@ -362,12 +362,12 @@
                 <span>Hot Service</span>
               </span>
             </div>
-            <h3 class="support-card-title">Job Placement & School Matching</h3>
+            <h3 class="support-card-title">Job Placement</h3>
             <p class="support-card-desc">
-              Direct connections with verified international, bilingual, and English centers across Vietnam with transparent contracts and 0% agent fee.
+              We match you directly with verified schools and English centres in Vietnam based on your qualifications, experience and expectations.
             </p>
             <div class="support-card-link">
-              <span>Explore School Placement</span>
+              <span>Explore Job Placement</span>
               <span class="card-arrow" aria-hidden="true">→</span>
             </div>
           </NuxtLink>
