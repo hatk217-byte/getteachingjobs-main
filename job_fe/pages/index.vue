@@ -356,7 +356,7 @@
                 </svg>
               </div>
               <span class="support-card-badge support-badge-hot">
-                <span>Hot Service</span>
+                <span>Teacher's Top Pick</span>
               </span>
             </div>
             <h3 class="support-card-title">Job Placement</h3>
@@ -381,7 +381,7 @@
                   <circle cx="10" cy="13" r="2" />
                 </svg>
               </div>
-              <span class="support-card-badge">Fast Track Available</span>
+              <span class="support-card-badge">Fast-Track Ready</span>
             </div>
             <h3 class="support-card-title">Vietnam Visa Service</h3>
             <p class="support-card-desc">
@@ -402,7 +402,7 @@
                   <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
                 </svg>
               </div>
-              <span class="support-card-badge">MOFA Recognized</span>
+              <span class="support-card-badge">Overseas Handling</span>
             </div>
             <h3 class="support-card-title">Apostille & Consular Legalization</h3>
             <p class="support-card-desc">
