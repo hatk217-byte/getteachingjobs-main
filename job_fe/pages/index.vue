@@ -341,7 +341,7 @@
           <span class="support-kicker">✦ Dedicated Educator Care</span>
           <h2>Teacher Support & Services</h2>
           <p class="section-subtitle">
-            Job Placement, Visa, Apostille &amp; Work Permit
+            Job Placement, Visa, Apostille, Work Permit, TRC &amp; more.
           </p>
         </div>
 
